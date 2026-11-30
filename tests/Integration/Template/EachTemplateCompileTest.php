@@ -3,7 +3,6 @@
 declare(strict_types=1);
 
 use App\Smarty\SmartyFactory;
-
 use Tests\Support\Smarty\SmartyCompileStubs;
 
 test('template compiles cleanly', function (string $relativePath): void {
