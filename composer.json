@@ -27,7 +27,7 @@
     "lint:fix": "phpstan analyse --configuration=phpstan.dist.neon --memory-limit=-1 --fix",
     "lint:fresh": "phpstan clear-result-cache && phpstan analyse --configuration phpstan.dist.neon --memory-limit 1G",
     "smarty-lint": "php vendor/smarty/smarty-lint/smartyl --rules=smarty-lint.rules.xml",
-    "test": "vendor/bin/pest --colors=always app smartybook",
+    "test": "vendor/bin/pest --colors=always app smartybook tests/Integration",
     "test:golden-master": [
       "@db:reset",
       "@csv:reset",
