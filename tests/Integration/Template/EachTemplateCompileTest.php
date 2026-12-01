@@ -26,13 +26,22 @@ test('template compiles cleanly', function (string $relativePath): void {
         @rmdir($compileDir);
     }
 })->with(function (): Generator {
-    $baseDir = SMARTY_TEMPLATE_DIR;
-    $iterator = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($baseDir));
+    $baseDir = realpath(SMARTY_TEMPLATE_DIR) ?: SMARTY_TEMPLATE_DIR;
+    $iterator = new RecursiveIteratorIterator(
+        new RecursiveDirectoryIterator($baseDir, FilesystemIterator::SKIP_DOTS),
+    );
+
+    $relativePaths = [];
 
     foreach ($iterator as $file) {
         if ($file->isFile() && $file->getExtension() === 'tpl') {
-            $relative = ltrim(str_replace($baseDir, '', $file->getPathname()), DIRECTORY_SEPARATOR);
-            yield $relative => [$relative];
+            $relativePaths[] = ltrim(str_replace($baseDir, '', $file->getPathname()), DIRECTORY_SEPARATOR);
         }
+    }
+
+    sort($relativePaths, SORT_STRING);
+
+    foreach ($relativePaths as $relative) {
+        yield $relative => [$relative];
     }
 });
