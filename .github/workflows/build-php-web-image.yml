@@ -74,5 +74,5 @@ jobs:
           image-names: smartybook/php-web
           image-tags: "!latest, !buildcache"
           tag-selection: both
-          cut-off: 1m
+          cut-off: 24h
           keep-n-most-recent: 3
