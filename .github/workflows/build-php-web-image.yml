@@ -67,7 +67,7 @@ jobs:
             *.cache-to=type=registry,ref=${{ env.PHP_WEB_GHCR_IMAGE }}:buildcache,mode=max,image-manifest=true
 
       - name: Clean up old GHCR image versions
-        uses: snok/container-retention-policy@v3
+        uses: snok/container-retention-policy@v3.1.0
         with:
           account: user
           token: ${{ secrets.GITHUB_TOKEN }}
