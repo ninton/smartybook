@@ -1,5 +1,5 @@
 parameters:
-    phpVersion: 80500 # PHP 8.5
+    phpVersion: 80600 # PHP 8.6
     level: 6
     paths:
         - app
