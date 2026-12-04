@@ -66,4 +66,6 @@ return (new PhpCsFixer\Config())
         'dir_constant' => true,
     ])
     ->setFinder($finder)
-    ->setRiskyAllowed(false);
+    ->setRiskyAllowed(false)
+    // NOTE: PHP CS Fixer が PHP 8.6 を正式サポートするまでの暫定対応
+    ->setUnsupportedPhpVersionAllowed(true);
