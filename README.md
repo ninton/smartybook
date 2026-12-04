@@ -57,7 +57,7 @@ https://github.com/ninton/smartybook/wiki/%E6%AD%A3%E8%AA%A4%E8%A1%A8
 
 ## 概要
 
-- **言語・フレームワーク:** PHP 8.5 / Smarty 5
+- **言語・フレームワーク:** PHP 8.6 / Smarty 5
 - **インフラ:** ローカル開発環境のみ
 - **デプロイ:** なし
 
