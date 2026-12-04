@@ -39,6 +39,10 @@ RUN set -x \
         pdo_sqlite \
         # smarty/smarty のinstallで必要
         zip \
+    # Xdebug のインストールと有効化 \
+    && pecl install xdebug \
+    && docker-php-ext-enable xdebug \
+    && echo "xdebug.start_with_request = yes" >> /usr/local/etc/php/conf.d/docker-php-ext-xdebug.ini \
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/*
 
@@ -46,11 +50,7 @@ COPY *.sed /root/
 
 RUN set -x \
     && cp /usr/local/etc/php/php.ini-development /usr/local/etc/php/php.ini \
-    && sed -ri --file=/root/php_ini.sed /usr/local/etc/php/php.ini \
-    # Xdebug のインストールと有効化 \
-    && pecl install xdebug \
-    && docker-php-ext-enable xdebug \
-    && echo "xdebug.start_with_request = yes" >> /usr/local/etc/php/conf.d/docker-php-ext-xdebug.ini
+    && sed -ri --file=/root/php_ini.sed /usr/local/etc/php/php.ini
 
 # Composer の最新公式イメージからバイナリだけをコピーする
 COPY --from=composer:2.11.3 /usr/bin/composer /usr/local/bin/composer
