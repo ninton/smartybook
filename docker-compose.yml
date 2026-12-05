@@ -21,7 +21,7 @@ services:
       - mariadb-db
 
   mariadb-db:
-    image: mariadb:13.0
+    image: mariadb:13.1
     # ホストへは公開しない（ports 未設定）。DB操作は Docker ネットワーク経由で実施する。
     environment:
       MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-password}
