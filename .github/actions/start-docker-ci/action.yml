@@ -1,0 +1,99 @@
+name: start-docker-ci
+description: Start php-web and mariadb-db Docker containers for CI tests (GHCR prebuilt image with Buildx Bake fallback)
+inputs:
+  github-token:
+    description: GitHub token used to log in to GHCR
+    required: true
+  compose-project-name:
+    description: Docker Compose project name (must match the bake-action tag prefix)
+    required: false
+    default: "smartybook"
+  php-web-ghcr-image:
+    description: GHCR image reference for prebuilt php-web image
+    required: false
+    default: "ghcr.io/ninton/smartybook/php-web"
+runs:
+  using: composite
+  steps:
+    # ----------------------------------------
+    # @note Makefile の `make setup` タスクの依存関係と同等の処理を順次実行しています。
+    # Makefile: .env ➔ .docker-compose-build ➔ .composer-installed ➔ docker compose up -d
+    # CI環境では main マージ時に GHCR へ push した事前ビルド済みイメージ
+    # （docker/php-web/** と docker-compose.yml のハッシュ一致）を優先的に pull し、
+    # 未存在時（Dockerfile 等を変更した PR や初回マージ前）のみ Buildx Bake にフォールバックします。
+    # ----------------------------------------
+    - name: Export COMPOSE_PROJECT_NAME
+      shell: bash
+      env:
+        COMPOSE_PROJECT_NAME_INPUT: ${{ inputs.compose-project-name }}
+      run: |
+        echo "COMPOSE_PROJECT_NAME=${COMPOSE_PROJECT_NAME_INPUT}" >> "${GITHUB_ENV}"
+
+    - name: Create .env
+      shell: bash
+      run: |
+        make .env
+
+    - name: Log in to GitHub Container Registry
+      id: ghcr-login
+      continue-on-error: true
+      uses: docker/login-action@v4
+      with:
+        registry: ghcr.io
+        username: ${{ github.actor }}
+        password: ${{ inputs.github-token }}
+
+    - name: Pull prebuilt php-web image
+      id: pull-image
+      shell: bash
+      env:
+        IMAGE_TAG: ${{ hashFiles('docker/php-web/**', 'docker-compose.yml') }}
+        GHCR_LOGIN_OUTCOME: ${{ steps.ghcr-login.outcome }}
+        PHP_WEB_GHCR_IMAGE: ${{ inputs.php-web-ghcr-image }}
+        COMPOSE_PROJECT_NAME_INPUT: ${{ inputs.compose-project-name }}
+      run: |
+        if [ -n "${IMAGE_TAG}" ] && [ "${GHCR_LOGIN_OUTCOME}" = "success" ]; then
+          IMAGE_REF="${PHP_WEB_GHCR_IMAGE}:${IMAGE_TAG}"
+          if docker pull "${IMAGE_REF}"; then
+            docker tag "${IMAGE_REF}" "${COMPOSE_PROJECT_NAME_INPUT}-php-web:latest"
+            echo "pulled=true" >> "${GITHUB_OUTPUT}"
+            exit 0
+          fi
+          if docker buildx imagetools inspect "${PHP_WEB_GHCR_IMAGE}:buildcache" > /dev/null 2>&1; then
+            echo "registry_cache_from=*.cache-from=type=registry,ref=${PHP_WEB_GHCR_IMAGE}:buildcache" >> "${GITHUB_OUTPUT}"
+          fi
+        fi
+        echo "Prebuilt image not available; falling back to build."
+        echo "pulled=false" >> "${GITHUB_OUTPUT}"
+
+    - name: Set up Docker Buildx
+      if: steps.pull-image.outputs.pulled != 'true'
+      uses: docker/setup-buildx-action@v4
+
+    - name: Build with Buildx Bake (fallback)
+      if: steps.pull-image.outputs.pulled != 'true'
+      uses: docker/bake-action@v7
+      with:
+        files: docker-compose.yml
+        targets: php-web
+        load: true # ビルドイメージを Docker デーモンにロード
+        set: |
+          php-web.tags=${{ inputs.compose-project-name }}-php-web:latest
+          *.cache-from=type=gha
+          ${{ steps.pull-image.outputs.registry_cache_from }}
+          *.cache-to=type=gha,mode=max
+
+    - name: Start Docker containers
+      shell: bash
+      run: |
+        docker compose up --no-build -d --remove-orphans php-web mariadb-db
+        docker compose run --rm php-web bash scripts/chmod.sh
+
+    - name: Wait for Web Server to be ready
+      shell: bash
+      run: |
+        # Web サーバーが応答するまで最大 30 秒待機
+        set -a
+        . .env
+        set +a
+        timeout 30s bash -c "until curl -s http://127.0.0.1:${PHP_WEB_PORT:-3000}/ > /dev/null 2>&1; do sleep 1; done" || true

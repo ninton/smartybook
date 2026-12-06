@@ -55,7 +55,7 @@ STATE_DIR := .make
 DB_INIT_FILE := docker/mariadb-db/init/db_init.sql
 
 # git clone 直後や日常の git pull後に実行してください
-# @note GitHub Actions ワークフロー (.github/workflows/feature.yml) のセットアップ手順と同期してください。
+# @note GitHub Actions (.github/actions/start-docker-ci/action.yml) のセットアップ手順と同期してください。
 # CI環境では docker compose build の代わりに docker/bake-action を利用してレイヤーキャッシュを適用しています。
 .PHONY: setup
 setup: .env $(STATE_DIR)/.docker-compose-build $(STATE_DIR)/.composer-installed $(STATE_DIR)/.pnpm-installed $(STATE_DIR)/.db-init-timestamp
