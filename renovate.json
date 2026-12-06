@@ -2,9 +2,10 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": ["config:recommended"],
   "timezone": "Asia/Tokyo",
+  "schedule": ["* 2-5 * * 5"],
   "minimumReleaseAge": "3 days",
-  "prConcurrentLimit": 1,
-  "postUpdateOptions": ["composerWithAll", "pnpmDedupe"],
+  "prConcurrentLimit": 4,
+  "enabledManagers": ["dockerfile", "docker-compose", "custom.regex", "nodenv", "npm"],
   "vulnerabilityAlerts": {
     "enabled": true,
     "schedule": ["at any time"],
@@ -21,20 +22,39 @@
   ],
   "packageRules": [
     {
+      "description": "npmパッケージはDependabot担当のため無効化（packageManagerとvoltaのみ後続ルールで有効化）",
+      "matchManagers": ["npm"],
+      "enabled": false
+    },
+    {
+      "description": "pnpm（packageManager・devEngines.packageManager）とNode.js（volta）はRenovateで管理",
+      "matchManagers": ["npm"],
+      "matchDepTypes": ["packageManager", "devEngines.packageManager", "volta"],
+      "enabled": true
+    },
+    {
       "description": "Dockerfileとカスタムアクション内のcomposerをグループ化して自動マージ",
       "matchPackageNames": ["composer"],
       "matchManagers": ["dockerfile", "custom.regex"],
       "groupName": "composer-deps",
       "groupSlug": "composer-update",
-      "schedule": ["* 5 * * *"],
       "automerge": true,
       "automergeType": "pr",
       "platformAutomerge": true
     },
     {
-      "description": "毎日 5時台：その他のすべてのアップデート（メジャー含む）を自動マージ対象",
+      "description": ".node-versionとpackage.jsonのvolta.nodeをグループ化して自動マージ",
+      "matchManagers": ["nodenv", "npm"],
+      "matchPackageNames": ["node"],
+      "groupName": "node-version",
+      "groupSlug": "node-version",
+      "automerge": true,
+      "automergeType": "pr",
+      "platformAutomerge": true
+    },
+    {
+      "description": "週1回（金曜 02:00-05:59 JST）：その他の管理対象（PHP・MariaDB・pnpm等）のアップデートを自動マージ対象",
       "matchUpdateTypes": ["major", "minor", "patch", "pin", "digest"],
-      "schedule": ["* 5 * * *"],
       "automerge": true,
       "automergeType": "pr",
       "platformAutomerge": true
