@@ -1,0 +1,87 @@
+name: Update Lockfiles
+
+on:
+  schedule:
+    # 毎週木曜 03:00 JST (UTC 水曜 18:00)
+    # 月曜早朝の Dependabot PR マージ後に深い依存関係を更新し、ロックファイル競合を避ける
+    - cron: "0 18 * * 3"
+  workflow_dispatch: # 手動で実行できるようにする
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+jobs:
+  update-lockfiles:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - name: Check GitHub App credentials
+        shell: bash
+        env:
+          APP_CLIENT_ID: ${{ vars.LOCKFILE_UPDATE_APP_CLIENT_ID }}
+          APP_PRIVATE_KEY: ${{ secrets.LOCKFILE_UPDATE_APP_PRIVATE_KEY }}
+        run: |
+          if [ -z "$APP_CLIENT_ID" ]; then
+            echo "::error::[Workflow Error] vars.LOCKFILE_UPDATE_APP_CLIENT_ID が設定されていません。"
+            exit 1
+          fi
+          if [ -z "$APP_PRIVATE_KEY" ]; then
+            echo "::error::[Workflow Error] secrets.LOCKFILE_UPDATE_APP_PRIVATE_KEY が設定されていません。"
+            exit 1
+          fi
+
+      - name: Generate GitHub App token
+        id: app-token
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ vars.LOCKFILE_UPDATE_APP_CLIENT_ID }}
+          private-key: ${{ secrets.LOCKFILE_UPDATE_APP_PRIVATE_KEY }}
+
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: setup-ci
+        uses: ./.github/actions/setup-ci
+
+      - name: Update Composer lockfile
+        shell: bash
+        run: |
+          composer update --no-interaction --no-progress
+          composer validate --no-check-publish
+          composer check-platform-reqs
+
+      - name: Update pnpm lockfile
+        shell: bash
+        run: |
+          pnpm update --no-save
+          pnpm install --frozen-lockfile
+
+      - name: Create Pull Request
+        id: cpr
+        if: success()
+        uses: peter-evans/create-pull-request@v8
+        with:
+          token: ${{ steps.app-token.outputs.token }}
+          branch: chore/update-lockfiles
+          delete-branch: true
+          commit-message: "chore(deps): update composer and pnpm lockfiles"
+          title: "chore(deps): update composer and pnpm lockfiles"
+          add-paths: |
+            composer.lock
+            pnpm-lock.yaml
+          body: |
+            定期実行により `composer update` / `pnpm update --no-save` で深い依存関係（ロックファイル）を更新しました。
+
+            `feature.yml` の CI（lint / 単体テスト / Golden Master Tests）通過後に自動で squash マージされます。
+
+      - name: Enable auto-merge
+        if: steps.cpr.outputs.pull-request-url != ''
+        shell: bash
+        env:
+          PR_URL: ${{ steps.cpr.outputs.pull-request-url }}
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+        run: |
+          gh pr merge --auto --squash "$PR_URL"
