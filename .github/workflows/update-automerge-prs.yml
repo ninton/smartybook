@@ -1,0 +1,165 @@
+name: Update Auto-Merge PRs
+
+on:
+  push:
+    branches:
+      - main
+  workflow_run:
+    workflows:
+      - feature
+    types:
+      - completed
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  update-next-pr:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    # workflow_run は CI 失敗・タイムアウト時のみ実行し、先頭 PR が止まったときに次の BEHIND PR へ進める
+    if: >-
+      github.event_name != 'workflow_run' ||
+      github.event.workflow_run.conclusion == 'failure' ||
+      github.event.workflow_run.conclusion == 'timed_out'
+    steps:
+      - name: Check GitHub App credentials
+        shell: bash
+        env:
+          APP_CLIENT_ID: ${{ vars.AUTO_UPDATE_PR_APP_CLIENT_ID }}
+          APP_PRIVATE_KEY: ${{ secrets.AUTO_UPDATE_PR_APP_PRIVATE_KEY }}
+        run: |
+          if [ -z "$APP_CLIENT_ID" ]; then
+            echo "::error::[Workflow Error] vars.AUTO_UPDATE_PR_APP_CLIENT_ID が設定されていません。"
+            exit 1
+          fi
+          if [ -z "$APP_PRIVATE_KEY" ]; then
+            echo "::error::[Workflow Error] secrets.AUTO_UPDATE_PR_APP_PRIVATE_KEY が設定されていません。"
+            exit 1
+          fi
+
+      - name: Generate GitHub App token
+        id: app-token
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ vars.AUTO_UPDATE_PR_APP_CLIENT_ID }}
+          private-key: ${{ secrets.AUTO_UPDATE_PR_APP_PRIVATE_KEY }}
+
+      - name: Update oldest behind auto-merge PR
+        shell: bash
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+          REPO_OWNER: ${{ github.repository_owner }}
+          REPO_NAME: ${{ github.event.repository.name }}
+        run: |
+          set -euo pipefail
+
+          GRAPHQL_QUERY=$(cat <<'EOF'
+          query($owner: String!, $name: String!, $endCursor: String) {
+            repository(owner: $owner, name: $name) {
+              pullRequests(
+                states: OPEN
+                baseRefName: "main"
+                first: 100
+                after: $endCursor
+                orderBy: { field: CREATED_AT, direction: ASC }
+              ) {
+                pageInfo {
+                  hasNextPage
+                  endCursor
+                }
+                nodes {
+                  number
+                  isDraft
+                  mergeStateStatus
+                  autoMergeRequest {
+                    enabledAt
+                  }
+                  commits(last: 1) {
+                    nodes {
+                      commit {
+                        statusCheckRollup {
+                          state
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+          EOF
+          )
+
+          MAX_ATTEMPTS=6
+          RETRY_WAIT_SECONDS=5
+          PR_JSON=""
+
+          for ((attempt = 1; attempt <= MAX_ATTEMPTS; attempt++)); do
+            PR_JSON=$(gh api graphql \
+              --paginate \
+              --slurp \
+              -F owner="$REPO_OWNER" \
+              -F name="$REPO_NAME" \
+              -f query="$GRAPHQL_QUERY")
+
+            UNKNOWN_PR=$(echo "$PR_JSON" | jq -r '
+              .[].data.repository.pullRequests.nodes[]
+              | select(.isDraft == false)
+              | select(.autoMergeRequest != null)
+              | select(.mergeStateStatus == "UNKNOWN")
+              | .number
+            ' | head -n 1)
+
+            if [ -z "$UNKNOWN_PR" ]; then
+              break
+            fi
+
+            if [ "$attempt" -lt "$MAX_ATTEMPTS" ]; then
+              echo "Auto-merge PR #$UNKNOWN_PR has UNKNOWN mergeStateStatus (attempt $attempt/$MAX_ATTEMPTS). Waiting ${RETRY_WAIT_SECONDS}s..."
+              sleep "$RETRY_WAIT_SECONDS"
+            else
+              echo "::warning::Auto-merge PR #$UNKNOWN_PR still has UNKNOWN mergeStateStatus after $MAX_ATTEMPTS attempts. Continuing with settled PRs."
+            fi
+          done
+
+          IN_FLIGHT_PR=$(echo "$PR_JSON" | jq -r '
+            .[].data.repository.pullRequests.nodes[]
+            | select(.isDraft == false)
+            | select(.autoMergeRequest != null)
+            | select(.mergeStateStatus != "BEHIND" and .mergeStateStatus != "DIRTY" and .mergeStateStatus != "UNKNOWN")
+            | (.commits.nodes[0].commit.statusCheckRollup.state // "") as $state
+            | select(
+                ($state == "PENDING" or $state == "EXPECTED")
+                or (.mergeStateStatus == "CLEAN" and $state == "SUCCESS")
+              )
+            | .number
+          ' | head -n 1)
+
+          if [ -n "$IN_FLIGHT_PR" ]; then
+            echo "Auto-merge PR #$IN_FLIGHT_PR is already up to date and in progress. Skipping."
+            exit 0
+          fi
+
+          NEXT_PR=$(echo "$PR_JSON" | jq -r '
+            .[].data.repository.pullRequests.nodes[]
+            | select(.isDraft == false)
+            | select(.autoMergeRequest != null)
+            | select(.mergeStateStatus == "BEHIND")
+            | .number
+          ' | head -n 1)
+
+          if [ -z "$NEXT_PR" ]; then
+            echo "No behind auto-merge PRs found."
+            exit 0
+          fi
+
+          echo "Updating PR #$NEXT_PR"
+          gh api \
+            --method PUT \
+            "repos/$REPO_OWNER/$REPO_NAME/pulls/$NEXT_PR/update-branch"
