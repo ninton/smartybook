@@ -44,6 +44,12 @@ php-test-golden-master-update:
 	docker compose up -d --remove-orphans php-web
 	docker compose exec php-web composer run-script test:golden-master-update
 
+.PHONY: shellcheck
+shellcheck: SHELL := /bin/bash
+shellcheck:
+	set -euo pipefail; \
+	find docker scripts -type f -name "*.sh" -print0 | xargs -0 -r shellcheck
+
 .PHONY: smarty-lint
 smarty-lint:
 	docker compose run --rm php-web composer run-script smarty-lint templates

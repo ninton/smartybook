@@ -54,3 +54,24 @@
 
 5. **`.tpl` だけで完結させない**
    - 表示に必要なデータ加工や状態判定、入力取得が必要な場合は、`.tpl` に押し込まず PHP 側（コントローラ・ヘルパー・DTO/アサイン処理など）の変更も含めて設計・修正してください。
+
+## 5. 検証コマンド
+
+変更を加えた際は、関連する検証コマンドを実行してエラーや警告がないことを確認する。
+
+### PHP / Smarty
+
+- `make smarty-lint`（SmartyLint）
+- `make php-format-fix`（`php-cs-fixer` によるコードスタイル更新）
+- `make php-lint`（PHPStan 静的解析）
+- `make php-test`（Pest 単体テスト、Smarty テンプレートのコンパイルチェック）
+- `make php-test-golden-master`（ゴールデンマスターテスト実行。接続先の `myapp_db` を削除・再作成します。破棄可能な検証環境でのみ実行する）
+
+※ `make php-test-golden-master-update` は、意図した仕様変更や期待値更新が明確な場合のみ使用し、原則として安易に実行しない。
+
+### その他ファイル
+
+- `make shellcheck`（Shell スクリプト Lint）
+- `actionlint`（GitHub Actions 定義 Lint）
+- `hadolint docker/php-web/Dockerfile`（Dockerfile Lint）
+- `pnpm run format:fix .`（JS / CSS / MD / YAML / JSON フォーマット）
