@@ -130,15 +130,6 @@ td img {
   font-size: 15px;
 }
 
-.Author {
-}
-
-.Publisher {
-}
-
-.PublicationDate {
-}
-
 .Price {
   color: #c00;
   font-size: 13px;
@@ -181,10 +172,12 @@ td img {
   width: 100%;
 }
 
+/* stylelint-disable no-descending-specificity */
 .listMeta input,
 .list input {
   border: 1px solid #996;
 }
+/* stylelint-enable no-descending-specificity */
 
 .list input.inp_isbn {
   width: 90px;

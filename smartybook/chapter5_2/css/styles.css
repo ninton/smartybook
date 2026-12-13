@@ -171,6 +171,7 @@ a {
   width: 100%;
 }
 
+/* stylelint-disable-next-line no-descending-specificity */
 * html .clearfix {
   /* Hides from IE-mac \ */
   height: 1%; /* End hide from IE-mac */
