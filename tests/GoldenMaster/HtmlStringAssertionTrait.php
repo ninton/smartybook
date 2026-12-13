@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Tests\GoldenMaster;
 
+use DOMDocument;
+
 trait HtmlStringAssertionTrait
 {
     public static function assertHtmlStringEqualsHtmlString(string $expected, string $actual, string $message = ''): void
@@ -13,7 +15,7 @@ trait HtmlStringAssertionTrait
                 return '';
             }
 
-            $dom = new \DOMDocument();
+            $dom = new DOMDocument();
 
             // 1. 読み込み前に設定を済ませる
             $dom->preserveWhiteSpace = false;
