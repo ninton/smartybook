@@ -28,6 +28,13 @@ runs:
       run: pnpm run format:check .
 
     # ========================================
+    # CSS リント系
+    # ========================================
+    - name: Run stylelint
+      shell: bash
+      run: pnpm run lint:css
+
+    # ========================================
     # GitHub Actions 定義 リント系
     # ========================================
     - name: Run actionlint
