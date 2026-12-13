@@ -75,3 +75,4 @@
 - `actionlint`（GitHub Actions 定義 Lint）
 - `hadolint docker/php-web/Dockerfile`（Dockerfile Lint）
 - `pnpm run format:fix .`（JS / CSS / MD / YAML / JSON フォーマット）
+- `pnpm run lint:css:fix`（Stylelint 自動更新）
