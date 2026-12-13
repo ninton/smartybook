@@ -78,9 +78,6 @@
   /* 変更 04_02 */
 }
 
-#footer {
-}
-
 /* 追加 04_02 */
 
 /*  clearfix  */
@@ -93,17 +90,8 @@
 }
 
 .clearfix {
-  display: inline-table;
-  min-height: 1%;
-}
-
-/* Hides from IE-mac \ */
-* html .clearfix {
-  height: 1%;
-}
-
-.clearfix {
   display: block;
+  min-height: 1%;
 }
 
 /* End hide from IE-mac */
