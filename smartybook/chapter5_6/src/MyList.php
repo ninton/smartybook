@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace SmartyBook\chapter5_6\src;
 
+use InvalidArgumentException;
+
 /**
  * リスト情報を表す。
  *
@@ -31,7 +33,7 @@ final readonly class MyList
         public array $detail_arr = [],
     ) {
         if (count($this->detail_arr) > self::MAX_ITEMS) {
-            throw new \InvalidArgumentException('detail_arr cannot have more than ' . self::MAX_ITEMS . ' items.');
+            throw new InvalidArgumentException('detail_arr cannot have more than ' . self::MAX_ITEMS . ' items.');
         }
     }
 
