@@ -1,7 +1,7 @@
 @charset "utf-8";
 
 #portalPage {
-  padding: 0 0 0 0;
+  padding: 0;
   margin: 0 auto;
   text-align: left;
   width: 760px;
@@ -9,25 +9,25 @@
 
 #portalPage #header {
   position: relative;
-  margin: 0 0 0 0;
+  margin: 0;
   padding: 20px 0 0 16px;
-  background-image: url(../images/header.jpg);
+  background-image: url('../images/header.jpg');
   background-repeat: no-repeat;
   background-position: 0 0;
   height: 80px;
-  color: #333333;
-  border-left: solid 2px #996633;
-  border-right: solid 2px #996633;
+  color: #333;
+  border-left: solid 2px #963;
+  border-right: solid 2px #963;
 }
 
 #portalPage #main {
   position: relative;
-  background-color: #ffffff;
-  margin: 0 0 0 0;
+  background-color: #fff;
+  margin: 0;
   padding: 8px 0 0 16px;
-  border-bottom: 2px solid #996633;
-  border-left: solid 2px #996633;
-  border-right: solid 2px #996633;
+  border-bottom: 2px solid #963;
+  border-left: solid 2px #963;
+  border-right: solid 2px #963;
 }
 
 #portalPage #main #twitter {
@@ -38,7 +38,7 @@
 #portalPage #main #twitter1 {
   float: left;
   width: 104px;
-  background-image: url(../images/twitter_background.gif);
+  background-image: url('../images/twitter_background.gif');
   background-repeat: no-repeat;
   background-position: top right;
 }
@@ -62,8 +62,9 @@
 }
 
 /* 追加 04_02 */
+
 /*  clearfix  */
-.clearfix:after {
+.clearfix::after {
   content: '.';
   display: block;
   height: 0;
@@ -76,12 +77,15 @@
   min-height: 1%;
 }
 
-/* Hides from IE-mac \*/
+/* Hides from IE-mac \ */
 * html .clearfix {
   height: 1%;
 }
+
 .clearfix {
   display: block;
 }
+
 /* End hide from IE-mac */
+
 /* 追加 04_02 */

@@ -1,4 +1,5 @@
 ﻿@charset "utf-8";
+
 body {
   padding: 20px;
   font-family:
@@ -7,15 +8,18 @@ body {
   font-size: 13px;
   color: #333;
 }
+
 ul {
   margin: 0;
   padding: 0;
   list-style: none;
 }
+
 ul li {
   margin: 0 0 2px;
   padding: 5px 0;
 }
+
 ul li span {
   display: block;
   text-align: right;
@@ -28,12 +32,14 @@ div#news {
   margin-right: 30px;
   width: 380px;
 }
+
 div#news h3 {
   margin-bottom: 10px;
   font-size: 18px;
-  border-bottom: 2px solid #666600;
-  color: #666600;
+  border-bottom: 2px solid #660;
+  color: #660;
 }
+
 div#diary {
   float: left;
   width: 280px;
@@ -42,6 +48,7 @@ div#diary {
   color: #fff;
   font-size: 14px;
 }
+
 div#diary h3 {
   margin: 0 0 10px;
   border-left: 5px solid #ccc;
@@ -49,6 +56,7 @@ div#diary h3 {
   background-color: #666;
   color: #fff;
 }
+
 div#diary ul li {
   border-bottom: 1px dashed #666;
 }
