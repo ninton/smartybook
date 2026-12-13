@@ -89,6 +89,14 @@ ul li a {
   background: transparent url('../images/cursol_yellow.gif') left center no-repeat;
 }
 
+ul li ul li a {
+  background-position: 1em 0.8em;
+}
+
+ul li ul li ul li a {
+  background-position: 2em 0.8em;
+}
+
 ul li a:hover {
   background-color: #ff0;
   background-image: url('../images/cursol_black.gif');
@@ -117,10 +125,6 @@ ul li ul li {
   text-indent: 1.8em;
 }
 
-ul li ul li a {
-  background-position: 1em 0.8em;
-}
-
 ul li ul li ul {
   /* width: 150px;
 	padding-left: 0; */
@@ -129,10 +133,6 @@ ul li ul li ul {
 
 ul li ul li ul li {
   text-indent: 2.8em;
-}
-
-ul li ul li ul li a {
-  background-position: 2em 0.8em;
 }
 
 /* デフォルトではサブメニュー（2階層目以降）を非表示 */
