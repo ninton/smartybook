@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\PearStub;
 
+use InvalidArgumentException;
+
 /**
  * 書籍で Pear/Auth を使っていましたが、Pear/Auth はメンテナンスされていません。
  * 代わりにこのスタブを使用します。
@@ -27,7 +29,7 @@ final class AuthStub
     public function __construct(string $storageDriver, array $options, callable $loginFunction)
     {
         if ($storageDriver !== 'Array') {
-            throw new \InvalidArgumentException('Unsupported storage driver: ' . $storageDriver);
+            throw new InvalidArgumentException('Unsupported storage driver: ' . $storageDriver);
         }
 
         if (session_status() === PHP_SESSION_NONE) {
