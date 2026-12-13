@@ -7,6 +7,7 @@ namespace Tests\GoldenMaster;
 use Exception;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
+use RuntimeException;
 
 final class GoldenMasterTest extends TestCase
 {
@@ -21,11 +22,11 @@ final class GoldenMasterTest extends TestCase
         if (getenv('SHOULD_UPDATE_GOLDEN_MASTER') === '1') {
             $fixtures = glob(__DIR__ . '/fixtures/current/*');
             if ($fixtures === false) {
-                throw new \RuntimeException('Golden Master の一覧取得に失敗しました');
+                throw new RuntimeException('Golden Master の一覧取得に失敗しました');
             }
             foreach ($fixtures as $fixture) {
                 if (!unlink($fixture)) {
-                    throw new \RuntimeException("Golden Master の削除に失敗しました: {$fixture}");
+                    throw new RuntimeException("Golden Master の削除に失敗しました: {$fixture}");
                 }
             }
         }
