@@ -1,12 +1,13 @@
 @charset "utf-8";
 
 #intro h1#siteTitle {
-  margin: 0 0 0 0;
-  padding: 0 0 0 0;
+  margin: 0;
+  padding: 0;
   position: absolute;
   left: 45px;
   top: 209px;
-  /*bottom: 133px;*/
+
+  /* bottom: 133px; */
   font-size: 100%;
   font-style: normal;
   font-weight: normal;
@@ -15,18 +16,19 @@
 
 /* 追加 04_02 */
 #toppage #header h1 {
-  margin: 0 0 0 0;
-  padding: 0 0 0 0;
+  margin: 0;
+  padding: 0;
   text-align: left;
   font-size: 100%;
   font-style: normal;
   font-weight: normal;
 }
+
 /* 追加 04_02 */
 
 #entrypage #header h1 {
-  margin: 0 0 0 0;
-  padding: 0 0 0 0;
+  margin: 0;
+  padding: 0;
   text-align: left;
   font-size: 100%;
   font-style: normal;
@@ -34,7 +36,7 @@
 }
 
 #index {
-  margin: 0 0 0 0;
+  margin: 0;
   padding: 232px 20px 20px 469px;
   height: 157px;
 }
@@ -44,8 +46,8 @@
 }
 
 #index h2 {
-  margin: 0 0 20px 0;
-  padding: 0 0 0 0;
+  margin: 0 0 20px;
+  padding: 0;
 }
 
 #menus {
@@ -75,54 +77,67 @@
 .entryTitle {
   /* 変更 04_02 */
   margin: 0 20px 20px 0;
+
   /* 変更 04_02 */
-  padding: 0 0 2px 0;
+  padding: 0 0 2px;
   font-size: 120%;
   font-style: normal;
   font-weight: bold;
-  color: #990000;
-  border-bottom: 1px solid #cccccc;
+  color: #900;
+  border-bottom: 1px solid #ccc;
+
   /* 変更 04_02 */
+
   /* width: 720px; */
+
   /* 変更 04_02 */
 }
 
 .contentsBody {
   /* 変更 04_02 */
   margin: 0 20px 0 0;
+
   /* 変更 04_02 */
-  padding: 0 0 0 0;
+  padding: 0;
+
   /* 変更 04_02 */
+
   /* width: 720px; */
+
   /* 変更 04_02 */
 }
 
 .contentsBody p {
   font-size: 100%;
-  color: #333333;
+  color: #333;
   line-height: 130%;
-  margin: 0 0 0 0;
-  padding: 0 0 20px 0;
+  margin: 0;
+  padding: 0 0 20px;
 }
 
 .pageNav {
-  border-top: 1px solid #999999;
+  border-top: 1px solid #999;
+
   /* 変更 04_02 */
   margin: 4px 20px 0 0;
+
   /* 変更 04_02 */
-  padding: 4px 0 0 0;
-  color: #333333;
+  padding: 4px 0 0;
+  color: #333;
   text-align: right;
+
   /* 変更 04_02 */
+
   /*
 	width: 720px;
 	*/
+
   /* 変更 04_02 */
 }
 
 .pageNav a {
   padding: 0 14px 0 0;
-  background-image: url(../images/pagetop_nav.gif);
+  background-image: url('../images/pagetop_nav.gif');
   background-repeat: no-repeat;
   background-position: right 50%;
 }
@@ -130,14 +145,15 @@
 /* 追加 04_02 */
 .sideArea1Title {
   margin: 0 20px 20px 0;
-  padding: 0 0 2px 0;
+  padding: 0 0 2px;
   font-size: 120%;
   font-style: normal;
   font-weight: bold;
-  color: #990000;
-  border-bottom: 1px solid #cccccc;
+  color: #900;
+  border-bottom: 1px solid #ccc;
   width: 100%;
 }
+
 /* 追加 04_02 */
 
 /*
@@ -145,27 +161,27 @@
 */
 
 #cmsForm {
-  margin: 0 0 20px 0;
-  padding: 0 0 0 0;
+  margin: 0 0 20px;
+  padding: 0;
 }
 
 #cmsForm fieldset {
-  margin: 0 0 0 0;
-  padding: 0 0 0 0;
+  margin: 0;
+  padding: 0;
   border: none;
 }
 
 #cmsForm table {
-  margin: 0 0 0 0;
-  padding: 0 0 0 0;
+  margin: 0;
+  padding: 0;
 }
 
 #cmsForm table th,
 #cmsForm table td {
-  margin: 0 0 0 0;
+  margin: 0;
   padding: 8px 16px 8px 0;
   text-align: left;
-  border-top: 1px solid #ffffff;
+  border-top: 1px solid #fff;
 }
 
 #cmsForm table th {
@@ -192,9 +208,10 @@
 #cmsForm textarea {
   width: 400px;
 }
+
 #cmsForm .submitBtn {
   margin: 0 20px 0 0;
-  padding: 0 0 0 0;
+  padding: 0;
 }
 
 /*
@@ -202,59 +219,59 @@
 */
 
 .panel {
-  margin: 0 0 10px 0;
-  padding: 0 0 19px 0;
-  background-image: url(../images/window_L_footer.gif);
+  margin: 0 0 10px;
+  padding: 0 0 19px;
+  background-image: url('../images/window_L_footer.gif');
   background-repeat: no-repeat;
   background-position: 0 100%;
 }
 
 .panel .header {
-  margin: 0 0 0 0;
-  padding: 0 0 0 0;
-  background-image: url(../images/window_L_header.gif);
+  margin: 0;
+  padding: 0;
+  background-image: url('../images/window_L_header.gif');
   background-repeat: no-repeat;
   background-position: 0 0;
 }
 
 .panel h2 {
-  margin: 0 0 0 0;
+  margin: 0;
   padding: 10px 0 8px 40px;
-  background-image: url(../images/icons_write.gif);
+  background-image: url('../images/icons_write.gif');
   background-repeat: no-repeat;
   background-position: 12px 50%;
   font-size: 130%;
-  color: #ffffff;
+  color: #fff;
 }
 
 .panel .contents {
-  background-image: url(../images/window_L_middle.gif);
+  background-image: url('../images/window_L_middle.gif');
   background-repeat: repeat-y;
-  margin: 0 0 0 0;
+  margin: 0;
   padding: 30px 20px 20px 40px;
 }
 
 .contents .message {
-  color: #663333;
+  color: #633;
   font-weight: bold;
   font-size: 110%;
   line-height: 140%;
-  margin: 0 0 0 0;
-  padding: 0 0 30px 0;
+  margin: 0;
+  padding: 0 0 30px;
 }
 
 .entryDate {
   margin: 0 20px 30px 0;
   text-align: right;
   font-size: 80%;
-  color: #996666;
+  color: #966;
 }
 
 .entryDate p {
-  margin: 0 0 0 0;
-  padding: 0 0 0 0;
+  margin: 0;
+  padding: 0;
 }
 
 .attention {
-  color: #ff0000;
+  color: #f00;
 }
