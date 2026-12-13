@@ -10,6 +10,8 @@
 /.make/
 /cache/*
 !/cache/.gitkeep
+/inspect-code/*
+!/inspect-code/.gitkeep
 /templates_c/*
 !/templates_c/.gitkeep
 /tests/GoldenMaster/fixtures/actual/*
