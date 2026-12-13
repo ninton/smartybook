@@ -88,7 +88,7 @@ flock($fileHandle, LOCK_EX);
 $nextId = getNextId($fileHandle);
 
 // 保存実行時の現在日時（UNIXタイムスタンプ）をサーバー側で自動取得
-$nowTimestamp = (new DateTimeImmutable())->getTimestamp();
+$nowTimestamp = new DateTimeImmutable()->getTimestamp();
 
 // 書き込む配列データを準備（fputcsv が適切にエスケープとクォートを処理）
 $row = [$nextId, $category, $title, $contents, (string)$nowTimestamp, $image];
