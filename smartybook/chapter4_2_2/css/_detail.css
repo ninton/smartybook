@@ -41,39 +41,6 @@
   height: 157px;
 }
 
-#index p {
-  line-height: 135%;
-}
-
-#index h2 {
-  margin: 0 0 20px;
-  padding: 0;
-}
-
-#menus {
-}
-
-#categories {
-}
-
-.indexMenuArea {
-}
-
-.menuName {
-}
-
-.menuLists {
-}
-
-.menuLists ul {
-}
-
-.menuLists ul li {
-}
-
-#topicPath {
-}
-
 .entryTitle {
   /* 変更 04_02 */
   margin: 0 20px 20px 0;
@@ -198,9 +165,6 @@
   font-weight: bold;
 }
 
-#cmsForm select {
-}
-
 #cmsForm input.oneLineInput {
   width: 400px;
 }
@@ -274,4 +238,13 @@
 
 .attention {
   color: #f00;
+}
+
+#index p {
+  line-height: 135%;
+}
+
+#index h2 {
+  margin: 0 0 20px;
+  padding: 0;
 }

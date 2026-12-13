@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 
+set -e
 # 次のCSSは大部分が同じファイルです
 # smartybook/chapter4_1/css
 # smartybook/chapter4_2_*/css
