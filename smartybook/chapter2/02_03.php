@@ -37,7 +37,7 @@ $entryList = [];
 if (($fileHandle = fopen($csvFilePath, 'r')) !== false) {
     while (($row = fgetcsv($fileHandle, 5000, escape: '')) !== false) {
         // UNIXタイムスタンプから DateTimeImmutable を生成し、JSTで整形
-        $createdAt = (new DateTimeImmutable())
+        $createdAt = new DateTimeImmutable()
             ->setTimezone($timezone)
             ->setTimestamp((int)$row[4]);
 
