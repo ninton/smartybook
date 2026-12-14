@@ -10,20 +10,11 @@ export default class SmartyPG {
    */
   constructor(images, slideFlag, slideTerm) {
     /** @type {HTMLElement | null} */
-    this.mainDiv = document.getElementById('pg_main');
+    this.mainImg = document.getElementById('mainImgBox');
     /** @type {HTMLElement | null} */
-    this.thumbDiv = document.getElementById('pg_thumb');
+    this.thumbArea = document.getElementById('thumbArea');
     /** @type {HTMLElement | null} */
-    this.controllerDiv = document.getElementById('pg_controller');
-
-    this.mainImgIdName = 'mainImgBox';
-    this.controllerIdName = 'controllerBox';
-    this.thumbAreaIdName = 'thumbArea';
-
-    /** @type {HTMLElement | null} */
-    this.mainImg = null;
-    /** @type {HTMLElement | null} */
-    this.thumbArea = null;
+    this.controllerBox = document.getElementById('controllerBox');
 
     /** @type {HTMLImageElement[]} */
     this.imgArray = [];
@@ -38,13 +29,13 @@ export default class SmartyPG {
     this.timer = null;
     this.nowOpa = 0;
 
-    if (!this.mainDiv) return;
+    if (!this.mainImg) return;
 
     if (images.length > 0) {
-      this.mainDiv.innerHTML = 'Now Loading...';
+      this.mainImg.textContent = 'Now Loading...';
       this.preloadImg();
     } else {
-      this.mainDiv.innerHTML = 'There is no image.';
+      this.mainImg.textContent = 'There is no image.';
     }
   }
 
@@ -52,7 +43,7 @@ export default class SmartyPG {
   preloadImg() {
     if (this.timer) clearTimeout(this.timer);
     this.timer = setTimeout(() => {
-      if (this.mainDiv) this.mainDiv.innerHTML = 'Timeout.';
+      if (this.mainImg) this.mainImg.textContent = 'Timeout.';
     }, 5000);
 
     const images = this.imgs;
@@ -74,8 +65,8 @@ export default class SmartyPG {
       if (this.timer) clearTimeout(this.timer);
       this.createThumbImg();
       this.createController();
-      if (this.mainDiv) {
-        this.mainDiv.innerHTML = '';
+      if (this.mainImg) {
+        this.mainImg.textContent = '';
         this.createMainImg();
       }
       this.fadein(1);
@@ -84,17 +75,11 @@ export default class SmartyPG {
 
   /** サムネイル作成 */
   createThumbImg() {
-    if (!this.thumbDiv) return;
+    if (!this.thumbArea) return;
 
     const imagesLength = this.imgsLength;
     const imgArray = this.imgArray;
-
-    const thumbArea = document.createElement('div');
-    thumbArea.setAttribute('id', this.thumbAreaIdName);
-    thumbArea.setAttribute('class', 'clearfix');
-
-    this.thumbDiv.appendChild(thumbArea);
-    this.thumbArea = thumbArea;
+    const thumbArea = this.thumbArea;
 
     for (let i = 0; i < imagesLength; i++) {
       const thumbBox = document.createElement('div');
@@ -156,10 +141,7 @@ export default class SmartyPG {
 
   /** コントロールボタン作成 */
   createController() {
-    if (!this.controllerDiv) return;
-
-    const controllerBox = document.createElement('div');
-    controllerBox.setAttribute('id', this.controllerIdName);
+    if (!this.controllerBox) return;
 
     const controllerObj = document.createElement('a');
     controllerObj.setAttribute('href', 'javascript:void(0);');
@@ -167,7 +149,7 @@ export default class SmartyPG {
 
     const textObj = document.createTextNode(`SLIDE SHOW : ${this.slideFlag}`);
     controllerObj.appendChild(textObj);
-    controllerBox.appendChild(controllerObj);
+    this.controllerBox.appendChild(controllerObj);
 
     controllerObj.onclick = (e) => {
       const target = /** @type {HTMLAnchorElement} */ (e.currentTarget);
@@ -184,20 +166,13 @@ export default class SmartyPG {
         this.fadeout(this.nowOpa);
       }
     };
-
-    this.controllerDiv.appendChild(controllerBox);
   }
 
   /** メインイメージ作成 */
   createMainImg() {
-    if (!this.mainDiv) return;
+    if (!this.mainImg) return;
 
-    const mainImg = document.createElement('div');
-    mainImg.setAttribute('id', this.mainImgIdName);
-    this.mainDiv.appendChild(mainImg);
-    this.mainImg = mainImg;
-
-    SmartyPG.changeOpacity(mainImg, 0);
+    SmartyPG.changeOpacity(this.mainImg, 0);
     this.changeImg(0);
   }
 
@@ -218,14 +193,12 @@ export default class SmartyPG {
    */
   changeActiveThumb(oldNum, newNum) {
     if (!this.thumbArea) return;
-    const thumbBoxes = this.thumbArea.childNodes;
+    const thumbBoxes = this.thumbArea.children;
     if (thumbBoxes[oldNum]) {
-      // noinspection JSUndefinedPropertyAssignment,JSValidateTypes
-      /** @type {HTMLElement} */ (thumbBoxes[oldNum]).className = 'thumb thumbOff';
+      thumbBoxes[oldNum].className = 'thumb thumbOff';
     }
     if (thumbBoxes[newNum]) {
-      // noinspection JSUndefinedPropertyAssignment,JSValidateTypes
-      /** @type {HTMLElement} */ (thumbBoxes[newNum]).className = 'thumb thumbOn';
+      thumbBoxes[newNum].className = 'thumb thumbOn';
     }
   }
 
