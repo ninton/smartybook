@@ -9,7 +9,9 @@
     "lint:fix": "eslint --fix",
     "lint:css": "stylelint \"**/*.css\"",
     "lint:css:fix": "stylelint \"**/*.css\" --fix",
-    "ts-check": "tsc  -p tsconfig.json --noEmit"
+    "ts-check": "tsc  -p tsconfig.json --noEmit",
+    "vrt": "playwright test",
+    "vrt:update": "playwright test --update-snapshots"
   },
   "keywords": [],
   "author": "",
@@ -25,6 +27,8 @@
   "type": "module",
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.66.0",
+    "@types/node": "^26.6.12",
     "@typescript/native": "npm:typescript@^7.0.2",
     "eslint": "^10.16.0",
     "eslint-config-prettier": "^10.1.9",
@@ -33,7 +37,8 @@
     "stylelint": "^18.2.0",
     "stylelint-config-standard": "^41.1.0",
     "typescript": "npm:@typescript/typescript6@^6.0.2",
-    "typescript-eslint": "^8.74.0"
+    "typescript-eslint": "^8.74.0",
+    "yaml": "^2.9.1"
   },
   "volta": {
     "node": "26.15.0"
