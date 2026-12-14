@@ -85,6 +85,32 @@ a {
 
 /* #mainImgBox img { position:absolute; } */
 
+#pg_controller {
+  position: absolute;
+  top: 20px;
+  right: 30px;
+  width: 200px;
+}
+
+#controllerBox > a {
+  display: block;
+  margin-bottom: 10px;
+  padding-top: 20px;
+  width: 100%;
+  height: 0;
+  background: #000 url('../site_images/slideshow_btn.gif') right top no-repeat;
+  overflow: hidden;
+  color: #f09;
+}
+
+#controllerBox > a[hidden] {
+  display: none;
+}
+
+#controllerBox > a[data-state='off'] {
+  background-position: right -20px;
+}
+
 #pg_thumb {
   width: 100%;
 }
@@ -117,35 +143,6 @@ a {
 
 #thumbArea a img {
   position: absolute;
-}
-
-#pg_controller {
-  position: absolute;
-  top: 20px;
-  right: 30px;
-  width: 200px;
-}
-
-#on {
-  display: block;
-  margin-bottom: 10px;
-  padding-top: 20px;
-  width: 100%;
-  height: 0;
-  background: #000 url('../site_images/slideshow_btn.gif') right top no-repeat;
-  overflow: hidden;
-  color: #f09;
-}
-
-#off {
-  display: block;
-  margin-bottom: 10px;
-  padding-top: 20px;
-  width: 100%;
-  height: 0;
-  background: #000 url('../site_images/slideshow_btn.gif') right -20px no-repeat;
-  overflow: hidden;
-  color: #f09;
 }
 
 .clearfix::after {

@@ -11,7 +11,7 @@ export default class SmartyPG {
   constructor(images, slideFlag, slideTerm) {
     this.mainImg = /** @type {HTMLElement | null} */ (document.querySelector('[data-js="main-image-box"]'));
     this.thumbArea = /** @type {HTMLElement | null} */ (document.querySelector('[data-js="thumb-area"]'));
-    this.controllerBox = /** @type {HTMLElement | null} */ (document.querySelector('[data-js="controller-box"]'));
+    this.slideToggle = /** @type {HTMLAnchorElement | null} */ (document.querySelector('[data-js="slide-toggle"]'));
 
     /** @type {HTMLImageElement[]} */
     this.imgArray = [];
@@ -61,7 +61,7 @@ export default class SmartyPG {
     if (++this.nLoaded >= this.imgsLength) {
       if (this.timer) clearTimeout(this.timer);
       this.createThumbImg();
-      this.createController();
+      this.setupController();
       if (this.mainImg) {
         this.mainImg.textContent = '';
         this.createMainImg();
@@ -129,32 +129,27 @@ export default class SmartyPG {
     this.changeActiveThumb(this.nowNum, 0);
   }
 
-  /** コントロールボタン作成 */
-  createController() {
-    if (!this.controllerBox) return;
+  /** コントロールボタン初期化 */
+  setupController() {
+    if (!this.slideToggle) return;
 
-    const controllerObj = document.createElement('a');
-    controllerObj.setAttribute('href', 'javascript:void(0);');
-    controllerObj.setAttribute('id', this.slideFlag);
+    const controllerObj = this.slideToggle;
+    controllerObj.dataset.state = this.slideFlag;
+    controllerObj.textContent = `SLIDE SHOW : ${this.slideFlag}`;
+    controllerObj.hidden = false;
 
-    const textObj = document.createTextNode(`SLIDE SHOW : ${this.slideFlag}`);
-    controllerObj.appendChild(textObj);
-    this.controllerBox.appendChild(controllerObj);
-
-    controllerObj.onclick = (e) => {
-      const target = /** @type {HTMLAnchorElement} */ (e.currentTarget);
+    controllerObj.onclick = () => {
       if (this.timer) clearTimeout(this.timer);
 
       if (this.slideFlag === 'on') {
         this.slideFlag = 'off';
-        textObj.nodeValue = 'SLIDE SHOW : off';
-        target.id = 'off';
       } else {
         this.slideFlag = 'on';
-        textObj.nodeValue = 'SLIDE SHOW : on';
-        target.id = 'on';
         this.fadeout(this.nowOpa);
       }
+
+      controllerObj.dataset.state = this.slideFlag;
+      controllerObj.textContent = `SLIDE SHOW : ${this.slideFlag}`;
     };
   }
 
