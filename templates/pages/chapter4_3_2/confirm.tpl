@@ -23,7 +23,7 @@
     <div class="contents">
       <p class="message">下記の内容で送信します。よろしければ「書き込む」ボタンをおしてください</p>
       {* フォームはじまり *}
-      <form action="complete.php" method="post" name="cmsForm" target="_top" id="cmsForm" class="submitForm">
+      <form action="complete.php" method="post" name="cmsForm" target="_top" id="cms-form" class="submitForm">
         <fieldset>
         <table>
           <tr>

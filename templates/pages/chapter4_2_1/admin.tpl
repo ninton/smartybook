@@ -23,7 +23,7 @@
     <div class="contents">
       <p class="message">下記フォームに記事の内容を投稿してください</p>
       {* フォームはじまり *}
-      <form action="confirm.php" method="post" enctype="multipart/form-data" name="cmsForm" target="_top" id="cmsForm" class="submitForm">
+      <form action="confirm.php" method="post" enctype="multipart/form-data" name="cmsForm" target="_top" id="cms-form" class="submitForm">
         <fieldset>
         <table>
           <tr>

@@ -74,53 +74,53 @@
 ------------------------------- form css
 */
 
-#cmsForm {
+#cms-form {
   margin: 0 0 20px;
   padding: 0;
 }
 
-#cmsForm fieldset {
+#cms-form fieldset {
   margin: 0;
   padding: 0;
   border: none;
 }
 
-#cmsForm table {
+#cms-form table {
   margin: 0;
   padding: 0;
 }
 
-#cmsForm table th,
-#cmsForm table td {
+#cms-form table th,
+#cms-form table td {
   margin: 0;
   padding: 8px 16px 8px 0;
   text-align: left;
   border-top: 1px solid #fff;
 }
 
-#cmsForm table th {
+#cms-form table th {
   width: 160px;
   vertical-align: top;
 }
 
-#cmsForm table td {
+#cms-form table td {
   vertical-align: top;
   width: 440px;
 }
 
-#cmsForm label {
+#cms-form label {
   font-weight: bold;
 }
 
-#cmsForm input.oneLineInput {
+#cms-form input.oneLineInput {
   width: 400px;
 }
 
-#cmsForm textarea {
+#cms-form textarea {
   width: 400px;
 }
 
-#cmsForm .submitBtn {
+#cms-form .submitBtn {
   margin: 0 20px 0 0;
   padding: 0;
 }

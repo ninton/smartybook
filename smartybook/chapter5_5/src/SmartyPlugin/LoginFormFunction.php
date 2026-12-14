@@ -21,7 +21,7 @@ final class LoginFormFunction
         $self = $params['self'];
         $username = htmlspecialchars($params['username']);
         return <<<END_OF_HTML
-	<form method="post" action="$self" class="message" id="cmsForm" name="cmsForm">
+	<form method="post" action="$self" class="message" id="cms-form" name="cmsForm">
 		<fieldset>
 			<table cellspacing="0">
 				<tr>
