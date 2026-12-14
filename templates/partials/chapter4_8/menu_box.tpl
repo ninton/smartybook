@@ -15,7 +15,7 @@
   </ul>
 {/function}
 
-<div id="menuBox" data-menu-box>
+<div id="menu-box" data-menu-box>
   <h4>MENU</h4>
 
 {* ルートの呼び出し *}

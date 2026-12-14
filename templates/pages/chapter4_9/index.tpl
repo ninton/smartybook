@@ -10,7 +10,7 @@
 <div id="header">
     <h1>Smarty for Designers</h1>
 </div>
-<div id="gNavi">
+<div id="global-nav">
     {fetch file="./html/menu.html"}
 </div>
 <div id="contents">

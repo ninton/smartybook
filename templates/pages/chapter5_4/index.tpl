@@ -10,7 +10,7 @@
   {* ヘッダーはじまり *}
   <div id="header">
     <h1 id="site-title"><a href="{$homeURL}">{$siteName} : {$smarty.now}</a></h1>
-    <h2 id="siteDescription">{$siteDescription}</h2>
+    <h2 id="site-description">{$siteDescription}</h2>
   </div>
   {* ヘッダーおわり *}
   {* メインはじまり *}
