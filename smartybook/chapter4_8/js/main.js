@@ -1,4 +1,4 @@
-const menuBox = document.getElementById('menuBox');
+const menuBox = document.querySelector('[data-menu-box]');
 
 if (menuBox) {
   // 1. サブメニューを持つ li にクラスを付与（トグルボタンは使用しない）
