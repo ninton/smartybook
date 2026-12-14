@@ -290,8 +290,8 @@ cases:
     title: "chapter5_4/index"
     path: "/smartybook/chapter5_4/index.php"
     mask:
-      - "#siteTitle"
-      - "#siteTitle a"
+      - "#site-title"
+      - "#site-title a"
   - id: chapter5_4-contents
     title: "chapter5_4/contents"
     path: "/smartybook/chapter5_4/contents.php?category=Study"
