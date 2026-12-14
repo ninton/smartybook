@@ -1,0 +1,375 @@
+# Visual regression test cases (tmp.csv から変換)
+cases:
+  # chapter4_1
+  - id: chapter4_1-index
+    title: "chapter4_1/index"
+    path: "/smartybook/chapter4_1/index.php"
+  - id: chapter4_1-contents
+    title: "chapter4_1/contents"
+    path: "/smartybook/chapter4_1/contents.php?category=Study"
+  - id: chapter4_1-admin
+    title: "chapter4_1/admin"
+    path: "/smartybook/chapter4_1/admin.php"
+    mask:
+      - 'th:has(label[for="date"]) + td'
+  - id: chapter4_1-confirm-post
+    title: "chapter4_1/confirm"
+    method: POST
+    path: "/smartybook/chapter4_1/confirm.php"
+    data:
+      "category": "Study"
+      "title": "test-title"
+      "contents": "test-body"
+      "date": "1789462161"
+      "image": ""
+
+  # chapter4_2_1
+  - id: chapter4_2_1-index
+    title: "chapter4_2_1/index"
+    path: "/smartybook/chapter4_2_1/index.php"
+  - id: chapter4_2_1-contents
+    title: "chapter4_2_1/contents"
+    path: "/smartybook/chapter4_2_1/contents.php?category=Study"
+  - id: chapter4_2_1-admin
+    title: "chapter4_2_1/admin"
+    path: "/smartybook/chapter4_2_1/admin.php"
+    mask:
+      - 'th:has(label[for="date"]) + td'
+  - id: chapter4_2_1-confirm-post
+    title: "chapter4_2_1/confirm"
+    method: POST
+    path: "/smartybook/chapter4_2_1/confirm.php"
+    data:
+      "category": "Study"
+      "title": "test-title"
+      "contents": "test-body"
+      "date": "1789462161"
+      "image": ""
+
+  # chapter4_2_2
+  - id: chapter4_2_2-index
+    title: "chapter4_2_2/index"
+    path: "/smartybook/chapter4_2_2/index.php"
+  - id: chapter4_2_2-contents
+    title: "chapter4_2_2/contents"
+    path: "/smartybook/chapter4_2_2/contents.php?category=Study"
+  - id: chapter4_2_2-admin
+    title: "chapter4_2_2/admin"
+    path: "/smartybook/chapter4_2_2/admin.php"
+    mask:
+      - 'th:has(label[for="date"]) + td'
+  - id: chapter4_2_2-confirm-post
+    title: "chapter4_2_2/confirm"
+    method: POST
+    path: "/smartybook/chapter4_2_2/confirm.php"
+    data:
+      "category": "Study"
+      "title": "test-title"
+      "contents": "test-body"
+      "date": "1789462161"
+      "image": ""
+
+  # chapter4_2_3
+  - id: chapter4_2_3-index
+    title: "chapter4_2_3/index"
+    path: "/smartybook/chapter4_2_3/index.php"
+  - id: chapter4_2_3-contents
+    title: "chapter4_2_3/contents"
+    path: "/smartybook/chapter4_2_3/contents.php?category=Study"
+  - id: chapter4_2_3-admin
+    title: "chapter4_2_3/admin"
+    path: "/smartybook/chapter4_2_3/admin.php"
+    mask:
+      - 'th:has(label[for="date"]) + td'
+  - id: chapter4_2_3-confirm-post
+    title: "chapter4_2_3/confirm"
+    method: POST
+    path: "/smartybook/chapter4_2_3/confirm.php"
+    data:
+      "category": "Study"
+      "title": "test-title"
+      "contents": "test-body"
+      "date": "1789462161"
+      "image": ""
+
+  # chapter4_2_4
+  - id: chapter4_2_4-index
+    title: "chapter4_2_4/index"
+    path: "/smartybook/chapter4_2_4/index.php"
+  - id: chapter4_2_4-contents
+    title: "chapter4_2_4/contents"
+    path: "/smartybook/chapter4_2_4/contents.php?category=Study"
+  - id: chapter4_2_4-admin
+    title: "chapter4_2_4/admin"
+    path: "/smartybook/chapter4_2_4/admin.php"
+    mask:
+      - 'th:has(label[for="date"]) + td'
+  - id: chapter4_2_4-confirm-post
+    title: "chapter4_2_4/confirm"
+    method: POST
+    path: "/smartybook/chapter4_2_4/confirm.php"
+    data:
+      "category": "Study"
+      "title": "test-title"
+      "contents": "test-body"
+      "date": "1789462161"
+      "image": ""
+
+  # chapter4_3_1
+  - id: chapter4_3_1-index
+    title: "chapter4_3_1/index"
+    path: "/smartybook/chapter4_3_1/index.php"
+  - id: chapter4_3_1-contents
+    title: "chapter4_3_1/contents"
+    path: "/smartybook/chapter4_3_1/contents.php?category=Study"
+  - id: chapter4_3_1-admin
+    title: "chapter4_3_1/admin"
+    path: "/smartybook/chapter4_3_1/admin.php"
+    mask:
+      - 'th:has(label[for="date"]) + td'
+  - id: chapter4_3_1-confirm-post
+    title: "chapter4_3_1/confirm"
+    method: POST
+    path: "/smartybook/chapter4_3_1/confirm.php"
+    data:
+      "category": "Study"
+      "title": "test-title"
+      "contents": "test-body"
+      "date": "1789462161"
+      "image": ""
+
+  # chapter4_3_2
+  - id: chapter4_3_2-index
+    title: "chapter4_3_2/index"
+    path: "/smartybook/chapter4_3_2/index.php"
+  - id: chapter4_3_2-contents
+    title: "chapter4_3_2/contents"
+    path: "/smartybook/chapter4_3_2/contents.php?category=Study"
+  - id: chapter4_3_2-admin
+    title: "chapter4_3_2/admin"
+    path: "/smartybook/chapter4_3_2/admin.php"
+    mask:
+      - 'th:has(label[for="date"]) + td'
+  - id: chapter4_3_2-confirm-post
+    title: "chapter4_3_2/confirm"
+    method: POST
+    path: "/smartybook/chapter4_3_2/confirm.php"
+    data:
+      "category": "Study"
+      "title": "test-title"
+      "contents": "test-body"
+      "date": "1789462161"
+      "image": ""
+
+  # chapter4_3_3
+  - id: chapter4_3_3-index
+    title: "chapter4_3_3/index"
+    path: "/smartybook/chapter4_3_3/index.php"
+  - id: chapter4_3_3-contents
+    title: "chapter4_3_3/contents"
+    path: "/smartybook/chapter4_3_3/contents.php?category=Study"
+  - id: chapter4_3_3-admin
+    title: "chapter4_3_3/admin"
+    path: "/smartybook/chapter4_3_3/admin.php"
+    mask:
+      - 'th:has(label[for="date"]) + td'
+  - id: chapter4_3_3-confirm-post
+    title: "chapter4_3_3/confirm"
+    method: POST
+    path: "/smartybook/chapter4_3_3/confirm.php"
+    data:
+      "category": "Study"
+      "title": "test-title"
+      "contents": "test-body"
+      "date": "1789462161"
+      "image": ""
+
+  # chapter4_4
+  - id: chapter4_4-index
+    title: "chapter4_4/index"
+    path: "/smartybook/chapter4_4/index.php"
+
+  # chapter4_5
+  - id: chapter4_5-index
+    title: "chapter4_5/index"
+    path: "/smartybook/chapter4_5/index.php"
+
+  # chapter4_6
+  - id: chapter4_6-index
+    title: "chapter4_6/index"
+    path: "/smartybook/chapter4_6/index.php"
+  - id: chapter4_6-index-page-2
+    title: "chapter4_6/index page 2"
+    path: "/smartybook/chapter4_6/index.php?sort_key=id&sort_direction=asc&pageID=2&setPerPage=2"
+  - id: chapter4_6-index-ID-desc
+    title: "chapter4_6/index ID desc"
+    path: "/smartybook/chapter4_6/index.php?sort_key=id&sort_direction=desc&pageID=1"
+
+  # chapter4_7
+  - id: chapter4_7-index
+    title: "chapter4_7/index"
+    path: "/smartybook/chapter4_7/index.php"
+    mask:
+      - 'select[name^="startDate"], select[name^="endDate_"]'
+  - id: chapter4_7-index-action-confirm-post
+    title: "chapter4_7/index action=confirm"
+    method: POST
+    path: "/smartybook/chapter4_7/index.php"
+    data:
+      "action": "confirm"
+      "prefecture": "東京都"
+      "rating": "5"
+      "where_arr[]": ["インターネット"]
+      "startDate[Year]": "2026"
+      "startDate[Month]": "09"
+      "startDate[Day]": "15"
+      "startDate[Hour]": "22"
+      "startDate[Minute]": "08"
+      "startDate[Second]": "55"
+      "endDate_Year": "2026"
+      "endDate_Month": "09"
+      "endDate_Day": "22"
+      "endDate_Hour": "22"
+      "endDate_Minute": "08"
+      "endDate_Second": "55"
+
+  # chapter4_8
+  - id: chapter4_8-index
+    title: "chapter4_8/index"
+    path: "/smartybook/chapter4_8/index.php"
+  - id: chapter4_8-cate1
+    title: "chapter4_8/cate1"
+    path: "/smartybook/chapter4_8/cate1.php"
+  - id: chapter4_8-page1
+    title: "chapter4_8/page1"
+    path: "/smartybook/chapter4_8/page1.php"
+
+  # chapter4_9
+  - id: chapter4_9-index
+    title: "chapter4_9/index"
+    path: "/smartybook/chapter4_9/index.php"
+
+  # chapter5_1
+  - id: chapter5_1-index
+    title: "chapter5_1/index"
+    path: "/smartybook/chapter5_1/index.php"
+  - id: chapter5_1-contents
+    title: "chapter5_1/contents"
+    path: "/smartybook/chapter5_1/contents.php?category=Study"
+  - id: chapter5_1-admin
+    title: "chapter5_1/admin"
+    path: "/smartybook/chapter5_1/admin.php"
+    mask:
+      - 'th:has(label[for="date"]) + td'
+  - id: chapter5_1-confirm-post
+    title: "chapter5_1/confirm"
+    method: POST
+    path: "/smartybook/chapter5_1/confirm.php"
+    data:
+      "category": "Study"
+      "title": "test-title"
+      "contents": "test-body"
+      "date": "1789462161"
+      "image": ""
+
+  # chapter5_2
+  - id: chapter5_2-photo_gallery
+    title: "chapter5_2/photo_gallery"
+    path: "/smartybook/chapter5_2/"
+
+  # chapter5_3
+  - id: chapter5_3-index
+    title: "chapter5_3/index"
+    path: "/smartybook/chapter5_3/index.php"
+  - id: chapter5_3-contents
+    title: "chapter5_3/contents"
+    path: "/smartybook/chapter5_3/contents.php?category=Study"
+
+  # chapter5_4
+  - id: chapter5_4-index
+    title: "chapter5_4/index"
+    path: "/smartybook/chapter5_4/index.php"
+    mask:
+      - "#siteTitle"
+      - "#siteTitle a"
+  - id: chapter5_4-contents
+    title: "chapter5_4/contents"
+    path: "/smartybook/chapter5_4/contents.php?category=Study"
+  - id: chapter5_4-admin
+    title: "chapter5_4/admin"
+    path: "/smartybook/chapter5_4/admin.php"
+    mask:
+      - 'th:has(label[for="date"]) + td'
+  - id: chapter5_4-confirm-post
+    title: "chapter5_4/confirm"
+    method: POST
+    path: "/smartybook/chapter5_4/confirm.php"
+    data:
+      "category": "Study"
+      "title": "test-title"
+      "contents": "test-body"
+      "date": "1789462161"
+      "image": ""
+
+  # chapter5_5
+  - id: chapter5_5-index
+    title: "chapter5_5/index"
+    path: "/smartybook/chapter5_5/index.php"
+  - id: chapter5_5-contents
+    title: "chapter5_5/contents"
+    path: "/smartybook/chapter5_5/contents.php?category=Study"
+  - id: chapter5_5-admin
+    title: "chapter5_5/admin"
+    path: "/smartybook/chapter5_5/admin.php?lo=ok"
+    mask:
+      - 'th:has(label[for="date"]) + td'
+
+  # ログイン画面
+  - id: chapter5_5-login
+    title: "chapter5_5/login"
+    path: "/smartybook/chapter5_5/login.php"
+
+  # ログイン: 入力フォームが表示されること
+  - id: chapter5_5-admin-post
+    title: "chapter5_5/admin"
+    method: POST
+    path: "/smartybook/chapter5_5/admin.php"
+    data:
+      "username": "guest"
+      "password": "guest"
+    mask:
+      - 'th:has(label[for="date"]) + td'
+
+  # ログイン済で confirm: 確認画面が表示されること
+  - id: chapter5_5-confirm-post
+    title: "chapter5_5/confirm"
+    steps:
+      # 先にログインしてセッションを作る（撮影しない）
+      - method: POST
+        path: "/smartybook/chapter5_5/admin.php"
+        data:
+          "username": "guest"
+          "password": "guest"
+      # 最後のステップだけ撮影する
+      - method: POST
+        path: "/smartybook/chapter5_5/confirm.php"
+        data:
+          "category": "Study"
+          "title": "test-title"
+          "contents": "test-body"
+          "date": "1789462161"
+          "image": ""
+
+  # chapter5_6
+  - id: chapter5_6-admin
+    title: "chapter5_6/admin"
+    path: "/smartybook/chapter5_6/admin.php"
+  - id: chapter5_6-view
+    title: "chapter5_6/view"
+    path: "/smartybook/chapter5_6/view.php"
+  - id: chapter5_6-admin-preview
+    title: "chapter5_6/admin preview"
+    path: "/smartybook/chapter5_6/admin.php?action=preview"
+  - id: chapter5_6-admin-form
+    title: "chapter5_6/admin form"
+    path: "/smartybook/chapter5_6/admin.php?action=form"

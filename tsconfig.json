@@ -9,6 +9,7 @@
     "strict": true,
     "skipLibCheck": true,
     "isolatedModules": true,
+    "types": ["node"],
   },
   "include": ["src/**/*", "smartybook/**/*", "tests/**/*"],
   "exclude": ["smartybook/chapter5_1/flash/"],

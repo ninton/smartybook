@@ -122,3 +122,20 @@ $(STATE_DIR)/.db-init-timestamp: $(DB_INIT_FILE) | $(STATE_DIR)
 		printf '  \033[1mdocker compose down -v && make setup\033[0m\n\n'; \
 	fi
 	@touch $@
+
+$(STATE_DIR)/.playwright-chromium-installed: pnpm-lock.yaml | $(STATE_DIR)
+	pnpm exec playwright install chromium
+	@touch $@
+
+.PHONY: _vrt-up
+_vrt-up:
+	docker compose up -d --remove-orphans php-web
+	@bash -c 'set -euo pipefail; if [ -f .env ]; then set -a; . ./.env; set +a; fi; timeout 30s bash -c "until curl -s http://127.0.0.1:$${PHP_WEB_PORT:-3000}/ > /dev/null 2>&1; do sleep 1; done"'
+
+.PHONY: vrt
+vrt: $(STATE_DIR)/.playwright-chromium-installed _vrt-up
+	pnpm exec playwright test
+
+.PHONY: vrt-update
+vrt-update: $(STATE_DIR)/.playwright-chromium-installed _vrt-up
+	pnpm exec playwright test --update-snapshots
