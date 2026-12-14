@@ -1,4 +1,4 @@
-﻿body {
+body {
   margin: 0;
   padding: 0;
   background: #000 url('../site_images/header_bg.gif') 0 -20px repeat-x;
@@ -89,28 +89,21 @@ a {
   width: 100%;
 }
 
-/* thumb: smartybook/chapter5_2/js/smarty-pg.js#L77,L167,L168 で参照しています */
-#thumbArea div.thumb {
+#thumbArea > div {
   float: left;
   overflow: hidden;
   margin: 0 10px 10px 0;
   padding: 3px;
   width: 60px;
   height: 45px;
-}
-
-/* thumbOff: smartybook/chapter5_2/js/smarty-pg.js#L77,L167 で参照しています */
-#thumbArea div.thumbOff {
   background: #444;
 }
 
-/* thumbOn: smartybook/chapter5_2/js/smarty-pg.js#L168 で参照しています */
-#thumbArea div.thumbOn {
+#thumbArea > div[data-active] {
   background: #fff;
 }
 
-/* thumbOver: smartybook/chapter5_2/js/smarty-pg.js#L78,L79 で参照しています */
-#thumbArea div.thumbOver {
+#thumbArea > div:hover {
   background: #3d6;
 }
 

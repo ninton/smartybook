@@ -80,13 +80,6 @@ export default class SmartyPG {
 
     for (let i = 0; i < imagesLength; i++) {
       const thumbBox = document.createElement('div');
-      thumbBox.className = 'thumb thumbOff';
-      thumbBox.onmouseover = function () {
-        thumbBox.className = thumbBox.className + ' thumbOver';
-      };
-      thumbBox.onmouseout = function () {
-        thumbBox.className = thumbBox.className.split('thumbOver')[0];
-      };
       thumbArea.appendChild(thumbBox);
 
       const thumbAnchor = document.createElement('a');
@@ -192,10 +185,10 @@ export default class SmartyPG {
     if (!this.thumbArea) return;
     const thumbBoxes = this.thumbArea.children;
     if (thumbBoxes[oldNum]) {
-      thumbBoxes[oldNum].className = 'thumb thumbOff';
+      thumbBoxes[oldNum].removeAttribute('data-active');
     }
     if (thumbBoxes[newNum]) {
-      thumbBoxes[newNum].className = 'thumb thumbOn';
+      thumbBoxes[newNum].setAttribute('data-active', '');
     }
   }
 
