@@ -122,3 +122,13 @@ $(STATE_DIR)/.db-init-timestamp: $(DB_INIT_FILE) | $(STATE_DIR)
 		printf '  \033[1mdocker compose down -v && make setup\033[0m\n\n'; \
 	fi
 	@touch $@
+
+.PHONY: vrt
+vrt:
+	docker compose up -d --remove-orphans php-web
+	pnpm exec playwright test
+
+.PHONY: vrt-update
+vrt-update:
+	docker compose up -d --remove-orphans php-web
+	pnpm exec playwright test --update-snapshots

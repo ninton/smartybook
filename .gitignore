@@ -29,3 +29,6 @@ Thumbs.db
 .phpunit.result.cache
 
 # テスト・解析レポート
+/test-results/
+/playwright-report/
+/tests/VisualRegression/__screenshots__/
