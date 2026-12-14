@@ -9,12 +9,9 @@ export default class SmartyPG {
    * @param {number} slideTerm 切り替え間隔（ミリ秒）
    */
   constructor(images, slideFlag, slideTerm) {
-    /** @type {HTMLElement | null} */
-    this.mainImg = document.getElementById('mainImgBox');
-    /** @type {HTMLElement | null} */
-    this.thumbArea = document.getElementById('thumbArea');
-    /** @type {HTMLElement | null} */
-    this.controllerBox = document.getElementById('controllerBox');
+    this.mainImg = /** @type {HTMLElement | null} */ (document.querySelector('[data-js="main-image-box"]'));
+    this.thumbArea = /** @type {HTMLElement | null} */ (document.querySelector('[data-js="thumb-area"]'));
+    this.controllerBox = /** @type {HTMLElement | null} */ (document.querySelector('[data-js="controller-box"]'));
 
     /** @type {HTMLImageElement[]} */
     this.imgArray = [];
