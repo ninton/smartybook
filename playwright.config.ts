@@ -1,4 +1,9 @@
+import { existsSync } from 'node:fs';
 import { defineConfig } from '@playwright/test';
+
+if (existsSync('.env')) {
+  process.loadEnvFile();
+}
 
 // ローカル専用。事前に `docker compose up -d php-web` を実行しておく。
 export default defineConfig({
