@@ -168,6 +168,9 @@ make php-test-golden-master    # ゴールデンマスターテスト実行
 
 make php-test-golden-master-update # ゴールデンマスターテストの期待値を更新する
 
+make vrt                       # Playwright ビジュアルリグレッションテスト実行（初回は Chromium を自動導入）
+make vrt-update                # ビジュアルリグレッションテストの基準画像を更新する
+
 pnpm run format:fix .          # JS,CSS,MD,YML のフォーマット
 pnpm run lint:css              # Stylelint
 pnpm run lint:css:fix          # Stylelint 自動修正

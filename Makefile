@@ -123,12 +123,16 @@ $(STATE_DIR)/.db-init-timestamp: $(DB_INIT_FILE) | $(STATE_DIR)
 	fi
 	@touch $@
 
+$(STATE_DIR)/.playwright-chromium-installed: pnpm-lock.yaml | $(STATE_DIR)
+	pnpm exec playwright install chromium
+	@touch $@
+
 .PHONY: vrt
-vrt:
+vrt: $(STATE_DIR)/.playwright-chromium-installed
 	docker compose up -d --remove-orphans php-web
 	pnpm exec playwright test
 
 .PHONY: vrt-update
-vrt-update:
+vrt-update: $(STATE_DIR)/.playwright-chromium-installed
 	docker compose up -d --remove-orphans php-web
 	pnpm exec playwright test --update-snapshots
