@@ -65,7 +65,7 @@
       {* ページナビゲーションおわり *}
     </div>
     {* コンテンツおわり *}
-    <div id="sideArea1">
+    <div id="side-area-1">
       <h2 class="sideArea1Title">メニュー</h2>
       <ul>
       {section name="menu" loop=$categories}
