@@ -4,7 +4,7 @@
 ------------------------------- #header
 */
 
-#portalPage #header h1#siteTitle {
+#portal-page #header h1#siteTitle {
   margin: 0;
   padding: 0;
   text-align: left;
@@ -14,7 +14,7 @@
   color: #fff;
 }
 
-#portalPage #header h2#siteDescription {
+#portal-page #header h2#siteDescription {
   margin: 13px 0 0;
   padding: 0;
   text-align: left;
@@ -58,7 +58,7 @@
 ------------------------------- #main
 */
 
-#portalPage #main h3.cornerTitle {
+#portal-page #main h3.cornerTitle {
   border-bottom: #9ea8b1 solid 1px;
   font-weight: bold;
   color: #808d99;
@@ -69,7 +69,7 @@
 ------------------------------- #main #twitter1
 */
 
-#portalPage #main #twitter1 #prof {
+#portal-page #main #twitter1 #prof {
   border: solid 1px #dde6ed;
   padding: 16px 0 6px;
   margin: 8px 24px 0 0;
@@ -80,19 +80,19 @@
 ------------------------------- #main #twitter2
 */
 
-#portalPage #main #twitter2 .status {
+#portal-page #main #twitter2 .status {
   background-color: #dcf5fb;
   padding: 8px;
   margin: 8px 16px 0 0;
 }
 
-#portalPage #main #twitter2 .status .statusBody {
+#portal-page #main #twitter2 .status .statusBody {
   margin: 0 0 8px;
   border-bottom: 1px solid #b1c6cd;
   padding: 0 0 4px;
 }
 
-#portalPage #main #twitter2 .status .statusBody p {
+#portal-page #main #twitter2 .status .statusBody p {
   margin: 0;
   padding: 0;
 }
@@ -101,24 +101,24 @@
 ------------------------------- #main #photo
 */
 
-#portalPage #main #photo .entry {
+#portal-page #main #photo .entry {
   padding: 0;
   margin: 8px 16px 0 0;
 }
 
-#portalPage #main #photo .entry h4 {
+#portal-page #main #photo .entry h4 {
   padding: 0;
   margin: 0 0 4px;
   color: #666;
 }
 
-#portalPage #main #photo .entry .entryBody {
+#portal-page #main #photo .entry .entryBody {
   margin: 0 0 8px;
   padding: 0;
 }
 
 /* stylelint-disable-next-line no-descending-specificity */
-#portalPage #main #photo .entry p {
+#portal-page #main #photo .entry p {
   font-size: 100%;
   color: #666;
   line-height: 130%;
@@ -126,7 +126,7 @@
   padding: 0;
 }
 
-#portalPage #main #photo .entry .entryDate p {
+#portal-page #main #photo .entry .entryDate p {
   margin: 0 0 16px;
   padding: 0;
   border-bottom: 1px solid #ccc;
@@ -139,13 +139,13 @@
 ------------------------------- #main #link
 */
 
-#portalPage #main #link ul {
+#portal-page #main #link ul {
   padding: 0;
   margin: 8px 16px 0 0;
   list-style-type: none;
 }
 
-#portalPage #main #link li {
+#portal-page #main #link li {
   margin: 1px 0;
   background-image: url('../images/arrow.gif');
   text-decoration: none;

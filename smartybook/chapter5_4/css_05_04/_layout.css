@@ -1,13 +1,13 @@
 @charset "utf-8";
 
-#portalPage {
+#portal-page {
   padding: 0;
   margin: 0 auto;
   text-align: left;
   width: 760px;
 }
 
-#portalPage #header {
+#portal-page #header {
   position: relative;
   margin: 0;
   padding: 20px 0 0 16px;
@@ -20,7 +20,7 @@
   border-right: solid 2px #963;
 }
 
-#portalPage #main {
+#portal-page #main {
   position: relative;
   background-color: #fff;
   margin: 0;
@@ -30,12 +30,12 @@
   border-right: solid 2px #963;
 }
 
-#portalPage #main #twitter {
+#portal-page #main #twitter {
   float: left;
   width: 336px;
 }
 
-#portalPage #main #twitter1 {
+#portal-page #main #twitter1 {
   float: left;
   width: 104px;
   background-image: url('../images/twitter_background.gif');
@@ -43,17 +43,17 @@
   background-position: top right;
 }
 
-#portalPage #main #twitter2 {
+#portal-page #main #twitter2 {
   float: left;
   width: 232px;
 }
 
-#portalPage #main #photo {
+#portal-page #main #photo {
   float: left;
   width: 264px;
 }
 
-#portalPage #main #link {
+#portal-page #main #link {
   float: left;
   width: 128px;
 }

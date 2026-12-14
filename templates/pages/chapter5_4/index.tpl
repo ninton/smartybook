@@ -6,7 +6,7 @@
 <link href="css_05_04/check.css" rel="stylesheet" type="text/css" />
 </head>
 <body>
-<div id="portalPage">
+<div id="portal-page">
   {* ヘッダーはじまり *}
   <div id="header">
     <h1 id="siteTitle"><a href="{$homeURL}">{$siteName} : {$smarty.now}</a></h1>
