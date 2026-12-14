@@ -54,7 +54,7 @@ p {
   margin: 0 0 10px;
 }
 
-#menuBox {
+#menu-box {
   float: left;
   width: 190px;
 }
@@ -136,11 +136,11 @@ ul li ul li ul li {
 }
 
 /* デフォルトではサブメニュー（2階層目以降）を非表示 */
-#menuBox li.has-children > ul {
+#menu-box li.has-children > ul {
   display: none;
 }
 
 /* is-expanded クラスが付与された親 li 内の ul を表示 */
-#menuBox li.is-expanded > ul {
+#menu-box li.is-expanded > ul {
   display: block;
 }

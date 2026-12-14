@@ -66,7 +66,7 @@ h3.entryTitle {
   width: 301px;
 }
 
-#gNavi {
+#global-nav {
   text-align: left;
   margin-bottom: 18px;
   padding: 10px 0 10px 200px;
@@ -95,7 +95,7 @@ h3.entryTitle {
   font-style: normal;
 }
 
-#gNavi ul {
+#global-nav ul {
   list-style: none;
   margin: 0;
   border-left: 1px dotted #fff;
@@ -106,7 +106,7 @@ h3.entryTitle {
   font-weight: bold;
 }
 
-#gNavi ul li {
+#global-nav ul li {
   float: left;
   border-right: 1px dotted #fff;
   padding: 0;
@@ -115,14 +115,14 @@ h3.entryTitle {
   text-align: center;
 }
 
-#gNavi ul li a {
+#global-nav ul li a {
   display: block;
   width: 100%;
   height: 100%;
   color: #000;
 }
 
-#gNavi ul li a:hover {
+#global-nav ul li a:hover {
   color: #ff0;
   background: #000;
 }

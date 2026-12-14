@@ -15,7 +15,7 @@
 {/if}
 <p style="display: none;">現在{$hour}時です。</p>
 </div>
-<div id="gMenu">
+<div id="global-nav">
     <ul>
         <li><a href="#">HOME</a></li>
         <li class="select"><a href="#">HOW TO</a></li>
@@ -34,7 +34,7 @@
         <h3>何はともあれ、まずはスケーティング!</h3>
         <p>スケーティングとは、後ろ足のバインディングを外して片足だけで滑って進む基本的なテクニックです。これができないと、リフトの乗り降りで非常に困りますし、危険です。まずは、リフトに乗る前に充分にスケーティングの練習をして、ボードで滑る感覚を身に付けましょう！</p>
     </div>
-    <div id="subMenu">
+    <div id="side-nav">
         <h3>基本テクニック</h3>
         <ul>
             <li><a href="#">オーリー</a></li>
