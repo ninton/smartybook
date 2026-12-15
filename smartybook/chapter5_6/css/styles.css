@@ -125,12 +125,12 @@ td img {
 /* ------------------------------------------------------
     view
 -------------------------------------------------------- */
-.Title {
+.title {
   font-weight: bold;
   font-size: 15px;
 }
 
-.Price {
+.price {
   color: #c00;
   font-size: 13px;
   font-weight: bold;
@@ -153,37 +153,37 @@ td img {
   font-weight: bold;
 }
 
-.listMeta {
+.list-meta {
   margin: 0 0 20px;
 }
 
-.listMeta th,
-.listMeta td {
+.list-meta th,
+.list-meta td {
   padding: 10px 15px;
   background: #bb8;
 }
 
-.listMeta th {
+.list-meta th {
   width: 150px;
   background: #aa7;
 }
 
-.listMeta td input {
+.list-meta td input {
   width: 100%;
 }
 
 /* stylelint-disable no-descending-specificity */
-.listMeta input,
+.list-meta input,
 .list input {
   border: 1px solid #996;
 }
 /* stylelint-enable no-descending-specificity */
 
-.list input.inp_isbn {
+.list input.inp-isbn {
   width: 90px;
 }
 
-.list input.inp_comment {
+.list input.inp-comment {
   width: 340px;
 }
 
