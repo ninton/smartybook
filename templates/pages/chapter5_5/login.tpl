@@ -29,7 +29,7 @@
   </div>
   {* 情報パネルおわり *}
   {* ページナビゲーションはじまり *}
-  <div class="pageNav"><a href="#entry-page">ページトップに戻る</a></div>
+  <div class="page-nav"><a href="#entry-page">ページトップに戻る</a></div>
   {* ページナビゲーションおわり *}
   </div>
   {* メインおわり *}
