@@ -65,6 +65,7 @@
 - `make php-format-fix`（`php-cs-fixer` によるコードスタイル更新）
 - `make php-lint`（PHPStan 静的解析）
 - `make php-test`（Pest 単体テスト、Smarty テンプレートのコンパイルチェック）
+- `make vrt` (ビジュアルリグレッションテスト)
 - `make php-test-golden-master`（ゴールデンマスターテスト実行。接続先の `myapp_db` を削除・再作成します。破棄可能な検証環境でのみ実行する）
 
 ※ `make php-test-golden-master-update` は、意図した仕様変更や期待値更新が明確な場合のみ使用し、原則として安易に実行しない。
@@ -76,3 +77,4 @@
 - `hadolint docker/php-web/Dockerfile`（Dockerfile Lint）
 - `pnpm run format:fix .`（JS / CSS / MD / YAML / JSON フォーマット）
 - `pnpm run lint:css:fix`（Stylelint 自動更新）
+- `make vrt` (ビジュアルリグレッションテスト)
