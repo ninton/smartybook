@@ -69,7 +69,7 @@
               <input type="hidden" name="image" value="{$imageFile}" /></th>
             <td>
                             {if $category != "" && $title != "" && $contents != ""}
-                                <input type="image" src="./images/form_btn_submit.gif" alt="Send" value="send" width="94" height="24" class="submitBtn" />
+                                <input type="image" src="./images/form_btn_submit.gif" alt="Send" value="send" width="94" height="24" class="submit-btn" />
                             {/if}
                             <a href="javascript:onclick=history.back()"><img src="./images/form_btn_back.gif" alt="戻る" width="94" height="24" /></a>
             </td>
@@ -82,7 +82,7 @@
   </div>
   {* 情報パネルおわり *}
   {* ページナビゲーションはじまり *}
-  <div class="pageNav"><a href="#entry-page">ページトップに戻る</a></div>
+  <div class="page-nav"><a href="#entry-page">ページトップに戻る</a></div>
   {* ページナビゲーションおわり *}
   </div>
   {* メインおわり *}

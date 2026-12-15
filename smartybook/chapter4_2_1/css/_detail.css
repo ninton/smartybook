@@ -41,7 +41,7 @@
   height: 157px;
 }
 
-.entryTitle {
+.entry-title {
   /* 変更 04_02 */
   margin: 0 20px 20px 0;
 
@@ -60,7 +60,7 @@
   /* 変更 04_02 */
 }
 
-.contentsBody {
+.contents-body {
   /* 変更 04_02 */
   margin: 0 20px 0 0;
 
@@ -74,7 +74,7 @@
   /* 変更 04_02 */
 }
 
-.contentsBody p {
+.contents-body p {
   font-size: 100%;
   color: #333;
   line-height: 130%;
@@ -82,7 +82,7 @@
   padding: 0 0 20px;
 }
 
-.pageNav {
+.page-nav {
   border-top: 1px solid #999;
 
   /* 変更 04_02 */
@@ -102,7 +102,7 @@
   /* 変更 04_02 */
 }
 
-.pageNav a {
+.page-nav a {
   padding: 0 14px 0 0;
   background-image: url('../images/pagetop_nav.gif');
   background-repeat: no-repeat;
@@ -110,7 +110,7 @@
 }
 
 /* 追加 04_02 */
-.sideArea1Title {
+.side-area-1-title {
   margin: 0 20px 20px 0;
   padding: 0 0 2px;
   font-size: 120%;
@@ -165,7 +165,7 @@
   font-weight: bold;
 }
 
-#cms-form input.oneLineInput {
+#cms-form input.one-line-input {
   width: 400px;
 }
 
@@ -173,7 +173,7 @@
   width: 400px;
 }
 
-#cms-form .submitBtn {
+#cms-form .submit-btn {
   margin: 0 20px 0 0;
   padding: 0;
 }
@@ -224,14 +224,14 @@
   padding: 0 0 30px;
 }
 
-.entryDate {
+.entry-date {
   margin: 0 20px 30px 0;
   text-align: right;
   font-size: 80%;
   color: #966;
 }
 
-.entryDate p {
+.entry-date p {
   margin: 0;
   padding: 0;
 }
