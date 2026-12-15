@@ -6,7 +6,7 @@
 <link href="css/check.css" rel="stylesheet" type="text/css" />
 </head>
 <body>
-<div id="toppage">
+<div id="top-page">
 
   {* ヘッダーはじまり
   <div id="header">
@@ -57,7 +57,7 @@
 {/foreach}
       {* エントリーおわり *}
       {* ページナビゲーションはじまり *}
-      <div class="pageNav"><a href="#toppage">ページトップに戻る</a></div>
+      <div class="pageNav"><a href="#top-page">ページトップに戻る</a></div>
       {* ページナビゲーションおわり *}
     </div>
     {* コンテンツおわり *}

@@ -6,7 +6,7 @@
 <link href="css/check.css" rel="stylesheet" type="text/css" />
 </head>
 <body>
-<div id="entrypage">
+<div id="entry-page">
   {* ヘッダーはじまり *}
   <div id="header">
     <h1 id="site-title"><a href="{$homeURL}"><img src="images/page_title.gif" alt="{$siteName}" /></a></h1>
@@ -35,7 +35,7 @@
 {/foreach}
       {* エントリーおわり *}
       {* ページナビゲーションはじまり *}
-      <div class="pageNav"><a href="#entrypage">ページトップに戻る</a></div>
+      <div class="pageNav"><a href="#entry-page">ページトップに戻る</a></div>
       {* ページナビゲーションおわり *}
     </div>
     {* コンテンツおわり *}

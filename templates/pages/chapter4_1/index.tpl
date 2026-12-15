@@ -6,7 +6,7 @@
 <link href="css/check.css" rel="stylesheet" type="text/css" />
 </head>
 <body>
-<div id="toppage">
+<div id="top-page">
   {* ヘッダーはじまり *}
   <div id="header">
     <div id="intro">
