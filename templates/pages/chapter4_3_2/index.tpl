@@ -15,7 +15,7 @@
       <div id="index">
         <h2 class="categories"><img alt="カテゴリー" src="images/top_menu_categories.gif" /></h2>
 {section name="menu" loop=$categories}
-    {if $smarty.section.menu.first}<p class="indexMenuArea">{/if}
+    {if $smarty.section.menu.first}<p class="index-menu-area">{/if}
     <a href="contents.php?category={$categories[menu]}">{$categories[menu]}</a>
     {if !$smarty.section.menu.last}
          / 
@@ -47,32 +47,32 @@
       {* エントリーはじまり *}
 {foreach from=$data item="topic" name="article"}
 <div class="entry">
-    <h2 class="entryTitle">{$topic.title|escape}</h2>
-    <div class="contentsBody">
+    <h2 class="entry-title">{$topic.title|escape}</h2>
+    <div class="contents-body">
         {if $topic.image}<p><img alt="" src="{$topic.image}" /></p>{/if}
         <p>{$topic.text|escape|nl2br}</p>
     </div>
-    <div class="entryDate"><p>{$topic.time|date_format:"%Y-%m-%d %H:%M:%S"}</p></div>
+    <div class="entry-date"><p>{$topic.time|date_format:"%Y-%m-%d %H:%M:%S"}</p></div>
 </div>
 {foreachelse}
 <div class="entry">
-    <div class="contentsBody"><p>記事はありません。</p></div>
+    <div class="contents-body"><p>記事はありません。</p></div>
 </div>
 {/foreach}
       {* エントリーおわり *}
       {* ページナビゲーションはじまり *}
-      <div class="pageNav"><a href="#top-page">ページトップに戻る</a></div>
+      <div class="page-nav"><a href="#top-page">ページトップに戻る</a></div>
       {* ページナビゲーションおわり *}
     </div>
     {* コンテンツおわり *}
     <div id="side-area-1">
-      <h2 class="sideArea1Title">メニュー</h2>
+      <h2 class="side-area-1-title">メニュー</h2>
       <ul>
       {section name="menu" loop=$categories}
           <li><a href="contents.php?category={$categories[menu]}">{$categories[menu]}</a></li>
       {/section}
       </ul>
-      <h2 class="sideArea1Title">バナー</h2>
+      <h2 class="side-area-1-title">バナー</h2>
       <p>
         {insert_noticeText2 siteName=$siteName nocache}
       </p>
