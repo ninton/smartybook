@@ -18,7 +18,7 @@
 <form action="{$smarty.server.SCRIPT_NAME|escape:html}" method="post">
   <input type="hidden" name="action" value="save" />
 
-  <table class="listMeta">
+  <table class="list-meta">
     <tr>
       <th><label for="ListName">リスト名</label></th>
       <td><input name="ListName" id="ListName" value="{$myList->ListName|escape:html}" /></td>
@@ -39,7 +39,7 @@
     <tr>
       <td>{$smarty.section.i.iteration|escape:html}</td>
       <td>
-        <input class="inp_isbn js-input-isbn"
+        <input class="inp-isbn js-input-isbn"
             name="detail_arr[{$smarty.section.i.index|escape:html}][ASIN]"
             value="{$myList->detail_arr[i].ASIN|escape:html}"
             size="15"
@@ -48,7 +48,7 @@
             />
       </td>
       <td>
-        <input class="inp_comment"
+        <input class="inp-comment"
             name="detail_arr[{$smarty.section.i.index|escape:html}][comment]"
             value="{$myList->detail_arr[i].comment|escape:html}"
             size="30"

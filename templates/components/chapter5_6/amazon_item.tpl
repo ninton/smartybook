@@ -3,7 +3,7 @@
 *}
 {if $item}
     <a href="{$item.DetailPageURL|escape:html}">
-      <span class="Title">{$item.ItemAttributes.Title|mb_truncate:28|escape:html}</span>
+      <span class="title">{$item.ItemAttributes.Title|mb_truncate:28|escape:html}</span>
     </a><br>
 
     <span class="Author">
@@ -30,7 +30,7 @@
         {/if}
     </span><br>
 
-    <span class="Price">
+    <span class="price">
         {if isset($item.ItemAttributes.ListPrice.FormattedPrice)}
             {$item.ItemAttributes.ListPrice.FormattedPrice|escape:html}
         {else}

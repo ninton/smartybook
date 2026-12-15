@@ -8,7 +8,7 @@
 <div class="message">{$message|escape:html}</div>
   {/if}
 
-<table class="listMeta">
+<table class="list-meta">
   <tr>
     <th>リスト名</th>
     <td>{$myList->ListName|escape:html}</td>
