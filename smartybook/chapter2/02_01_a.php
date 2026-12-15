@@ -2,7 +2,7 @@
 
 // ----- データ準備 -----
 // ウェブサイト名
-$siteTitle = 'Smarty for Designers';
+$siteName = 'Smarty for Designers';
 
 // バージョン番号
 $revision = 1;
