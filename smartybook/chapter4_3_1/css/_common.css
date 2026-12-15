@@ -40,28 +40,28 @@ a:hover {
   text-decoration: underline;
 }
 
-.indexMenuArea a:link {
+.index-menu-area a:link {
   border: 0;
   color: #fff;
   background-color: transparent;
   text-decoration: underline;
 }
 
-.indexMenuArea a:active {
+.index-menu-area a:active {
   border: 0;
   color: #fff;
   background-color: transparent;
   text-decoration: underline;
 }
 
-.indexMenuArea a:visited {
+.index-menu-area a:visited {
   border: 0;
   color: #fff;
   background-color: transparent;
   text-decoration: underline;
 }
 
-.indexMenuArea a:hover {
+.index-menu-area a:hover {
   border: 0;
   color: #fff;
   background-color: transparent;
