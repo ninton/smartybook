@@ -59,7 +59,7 @@
     </th>
   </tr>
   {foreach from=$entryArr key=i item=entry}
-  <tr class="{cycle name="cycle2" values='tr2_1,tr2_2'} {cycle name="cycle5" values=',,,,tr5_5'}">
+  <tr class="{cycle name="cycle2" values='tr2-1,tr2-2'} {cycle name="cycle5" values=',,,,tr5-5'}">
     <td>{$entry.id|escape:html}</td>
     <td>{$entry.category|escape:html}</td>
     <td>{$entry.title|escape:html}</td>
