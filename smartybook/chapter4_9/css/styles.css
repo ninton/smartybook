@@ -38,7 +38,7 @@ h1 {
   overflow: hidden;
 }
 
-h2.moduleHeader {
+h2.module-header {
   margin: 0 0 10px;
   border-bottom: 1px dashed #666;
   padding: 5px 0;
@@ -47,7 +47,7 @@ h2.moduleHeader {
   font-weight: normal;
 }
 
-h3.entryTitle {
+h3.entry-title {
   margin-bottom: 8px;
   padding-left: 20px;
   background: transparent url('../images/icon_memo.gif') left top no-repeat;
@@ -127,12 +127,12 @@ h3.entryTitle {
   background: #000;
 }
 
-.contentsBody p {
+.contents-body p {
   border: 5px solid #fff;
   background: #333;
   text-align: center;
 }
 
-.entryDate {
+.entry-date {
   font-size: 10px;
 }
