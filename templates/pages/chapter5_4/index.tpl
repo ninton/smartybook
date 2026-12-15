@@ -17,7 +17,7 @@
   <div id="main" class="clearfix">
     {* Twitterはじまり *}
     <div id="twitter">
-      <h3 class="cornerTitle">Twitter</h3>
+      <h3 class="corner-title">Twitter</h3>
       <div id="twitter1">
         <div id="prof">
           <p><img alt="プロフィール画像" src="{$tweetList[0]->user->profile_image_url}" /><br><a href="https://twitter.com/{$tweetList[0]->user->screen_name}">{$tweetList[0]->user->screen_name}</a></p>
@@ -26,11 +26,11 @@
       <div id="twitter2">
         <div class="status">
         {foreach from=$tweetList item=tweet}
-          <div class="statusBody">
+          <div class="status-body">
             <p>{$tweet->text|escape|nl2br}</p>
           </div>
         {foreachelse}
-          <div class="statusBody">
+          <div class="status-body">
             <p>発言はありません。</p>
           </div>
         {/foreach}
@@ -40,20 +40,20 @@
     {* Twitterおわり *}
     {* Photoはじまり *}
     <div id="photo">
-      <h3 class="cornerTitle">Photo</h3>
+      <h3 class="corner-title">Photo</h3>
       
       {section loop=$picture name="pct" max="2"}
       <div class="entry">
         <h4>{$picture[pct].title|escape}</h4>
-        <div class="entryBody">
+        <div class="entry-body">
           {if $picture[pct].image}<p><img alt="{$picture[pct].title|escape}" src="{$picture[pct].image}" /></p>{/if}
           <p>{$picture[pct].text|escape|nl2br}</p>
         </div>
-        <div class="entryDate"><p>{$picture[pct].time|date_format:"%Y-%m-%d %H:%M:%S"}</p></div>
+        <div class="entry-date"><p>{$picture[pct].time|date_format:"%Y-%m-%d %H:%M:%S"}</p></div>
       </div>
       {sectionelse}
       <div class="entry">
-        <div class="entryBody">
+        <div class="entry-body">
           <p>記事はありません。</p>
         </div>
       </div>
@@ -62,7 +62,7 @@
     {* Photoおわり *}
     {* Linkはじまり *}
     <div id="link">
-      <h3 class="cornerTitle">Link</h3>
+      <h3 class="corner-title">Link</h3>
       <ul>
         {foreach from=$data item="link" name="link"}
         {if $link.category eq "Link"}
