@@ -58,13 +58,6 @@ img.pic {
   clear: both;
 }
 
-img.picRight {
-  float: right;
-  margin-left: 16px;
-  margin-bottom: 4px;
-  clear: both;
-}
-
 hr {
   display: none;
 }
