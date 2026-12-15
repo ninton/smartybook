@@ -58,7 +58,7 @@
 ------------------------------- #main
 */
 
-#portal-page #main h3.cornerTitle {
+#portal-page #main h3.corner-title {
   border-bottom: #9ea8b1 solid 1px;
   font-weight: bold;
   color: #808d99;
@@ -86,13 +86,13 @@
   margin: 8px 16px 0 0;
 }
 
-#portal-page #main #twitter2 .status .statusBody {
+#portal-page #main #twitter2 .status .status-body {
   margin: 0 0 8px;
   border-bottom: 1px solid #b1c6cd;
   padding: 0 0 4px;
 }
 
-#portal-page #main #twitter2 .status .statusBody p {
+#portal-page #main #twitter2 .status .status-body p {
   margin: 0;
   padding: 0;
 }
@@ -112,7 +112,7 @@
   color: #666;
 }
 
-#portal-page #main #photo .entry .entryBody {
+#portal-page #main #photo .entry .entry-body {
   margin: 0 0 8px;
   padding: 0;
 }
@@ -126,7 +126,7 @@
   padding: 0;
 }
 
-#portal-page #main #photo .entry .entryDate p {
+#portal-page #main #photo .entry .entry-date p {
   margin: 0 0 16px;
   padding: 0;
   border-bottom: 1px solid #ccc;

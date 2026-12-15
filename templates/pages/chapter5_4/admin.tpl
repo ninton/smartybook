@@ -35,7 +35,7 @@
           <tr>
             <th> <label for="title">タイトル</label>
             </th>
-            <td><input name="title" type="text" class="oneLineInput" id="title" size="30" />
+            <td><input name="title" type="text" class="one-line-input" id="title" size="30" />
             </td>
           </tr>
           <tr>
@@ -54,7 +54,7 @@
           <tr>
             <th> <label for="image">画像</label>
             </th>
-            <td><input name="image" id="image" type="file" class="oneLineInput" size="30" />
+            <td><input name="image" id="image" type="file" class="one-line-input" size="30" />
             </td>
           </tr>
           <tr>
@@ -70,7 +70,7 @@
   </div>
   {* 情報パネルおわり *}
   {* ページナビゲーションはじまり *}
-  <div class="pageNav"><a href="#entry-page">ページトップに戻る</a></div>
+  <div class="page-nav"><a href="#entry-page">ページトップに戻る</a></div>
   {* ページナビゲーションおわり *}
   </div>
   {* メインおわり *}
