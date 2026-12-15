@@ -14,7 +14,7 @@
       <div id="index">
         <h2 class="categories"><img alt="カテゴリー" src="images/top_menu_categories.gif" /></h2>
 {section name="menu" loop=$categories}
-    {if $smarty.section.menu.first}<p class="indexMenuArea">{/if}
+    {if $smarty.section.menu.first}<p class="index-menu-area">{/if}
     <a href="contents.php?category={$categories[menu]}">{$categories[menu]}</a>
     {if !$smarty.section.menu.last}
          / 
