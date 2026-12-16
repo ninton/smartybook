@@ -2,7 +2,7 @@
 /**
  * スライドショーギャラリー管理クラス
  */
-export default class SmartyPG {
+export default class PhotoGallery {
   /**
    * @param {string[]} images 画像パスの配列
    * @param {boolean} isAutoPlay スライドショー自動再生の初期状態
@@ -91,7 +91,7 @@ export default class SmartyPG {
 
       anchorElement.onclick = (e) => {
         const target = /** @type {HTMLAnchorElement & { num: number }} */ (e.currentTarget);
-        SmartyPG.changeOpacity(target, 100);
+        PhotoGallery.changeOpacity(target, 100);
         if (this.timer) clearTimeout(this.timer);
         this.changeActiveThumb(this.nowNum, target.num);
         this.changeImg(target.num);
@@ -159,7 +159,7 @@ export default class SmartyPG {
   createMainImg() {
     if (!this.mainImg) return;
 
-    SmartyPG.changeOpacity(this.mainImg, 0);
+    PhotoGallery.changeOpacity(this.mainImg, 0);
     this.changeImg(0);
   }
 
@@ -198,14 +198,14 @@ export default class SmartyPG {
 
     if (opa < 95) {
       opa = Math.ceil(opa * 1.1);
-      SmartyPG.changeOpacity(this.mainImg, opa);
+      PhotoGallery.changeOpacity(this.mainImg, opa);
       this.nowOpa = opa;
       this.timer = setTimeout(() => {
         this.fadein(opa);
       }, 1);
     } else {
       this.nowOpa = 100;
-      SmartyPG.changeOpacity(this.mainImg, 100);
+      PhotoGallery.changeOpacity(this.mainImg, 100);
       this.timer = setTimeout(() => {
         this.fadeout(100);
       }, this.slideIntervalMilliseconds);
@@ -221,7 +221,7 @@ export default class SmartyPG {
 
     if (opa > 5) {
       opa = Math.floor((opa / 10) * 9);
-      SmartyPG.changeOpacity(this.mainImg, opa);
+      PhotoGallery.changeOpacity(this.mainImg, opa);
       this.nowOpa = opa;
       this.timer = setTimeout(() => {
         this.fadeout(opa);
