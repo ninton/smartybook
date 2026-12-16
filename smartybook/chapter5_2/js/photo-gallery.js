@@ -212,8 +212,8 @@ export default class PhotoGallery {
       this.currentOpacityPercent = 0;
       this.changeActiveThumb(this.currentImageIndex, nextImageIndex);
       this.changeMainImage(nextImageIndex);
-      this.fadeIn(1);
       this.currentImageIndex = nextImageIndex;
+      this.fadeIn(1);
     }
   }
 
