@@ -24,7 +24,7 @@ export default class PhotoGallery {
 
     /** @type {ReturnType<typeof setTimeout> | null} */
     this.timerId = null;
-    this.nowOpa = 0;
+    this.currentOpacityPercent = 0;
 
     if (!this.mainImageBox) return;
 
@@ -148,7 +148,7 @@ export default class PhotoGallery {
 
       this.isAutoPlay = !this.isAutoPlay;
       if (this.isAutoPlay) {
-        this.fadeOut(this.nowOpa);
+        this.fadeOut(this.currentOpacityPercent);
       }
 
       updateControllerState();
@@ -191,20 +191,20 @@ export default class PhotoGallery {
 
   /**
    * フェードイン
-   * @param {number} opa
+   * @param {number} opacityPercent
    */
-  fadeIn(opa) {
+  fadeIn(opacityPercent) {
     if (this.timerId) clearTimeout(this.timerId);
 
-    if (opa < 95) {
-      opa = Math.ceil(opa * 1.1);
-      PhotoGallery.changeOpacity(this.mainImageBox, opa);
-      this.nowOpa = opa;
+    if (opacityPercent < 95) {
+      opacityPercent = Math.ceil(opacityPercent * 1.1);
+      PhotoGallery.changeOpacity(this.mainImageBox, opacityPercent);
+      this.currentOpacityPercent = opacityPercent;
       this.timerId = setTimeout(() => {
-        this.fadeIn(opa);
+        this.fadeIn(opacityPercent);
       }, 1);
     } else {
-      this.nowOpa = 100;
+      this.currentOpacityPercent = 100;
       PhotoGallery.changeOpacity(this.mainImageBox, 100);
       this.timerId = setTimeout(() => {
         this.fadeOut(100);
@@ -214,21 +214,21 @@ export default class PhotoGallery {
 
   /**
    * フェードアウト
-   * @param {number} opa
+   * @param {number} opacityPercent
    */
-  fadeOut(opa) {
+  fadeOut(opacityPercent) {
     if (this.timerId) clearTimeout(this.timerId);
 
-    if (opa > 5) {
-      opa = Math.floor((opa / 10) * 9);
-      PhotoGallery.changeOpacity(this.mainImageBox, opa);
-      this.nowOpa = opa;
+    if (opacityPercent > 5) {
+      opacityPercent = Math.floor((opacityPercent / 10) * 9);
+      PhotoGallery.changeOpacity(this.mainImageBox, opacityPercent);
+      this.currentOpacityPercent = opacityPercent;
       this.timerId = setTimeout(() => {
-        this.fadeOut(opa);
+        this.fadeOut(opacityPercent);
       }, 1);
     } else {
       const newNum = this.nowNum < this.imagePathCount - 1 ? this.nowNum + 1 : 0;
-      this.nowOpa = 0;
+      this.currentOpacityPercent = 0;
       this.changeActiveThumb(this.nowNum, newNum);
       this.changeMainImage(newNum);
       this.fadeIn(1);
@@ -239,9 +239,9 @@ export default class PhotoGallery {
   /**
    * 透明度変更（スタティックメソッド）
    * @param {HTMLElement | string | null} e
-   * @param {number} opacity
+   * @param {number} opacityPercent
    */
-  static changeOpacity(e, opacity) {
+  static changeOpacity(e, opacityPercent) {
     if (!e) return;
     /** @type {CSSStyleDeclaration | null} */
     let style = null;
@@ -254,7 +254,7 @@ export default class PhotoGallery {
     }
 
     if (style) {
-      style.opacity = String(opacity / 100);
+      style.opacity = String(opacityPercent / 100);
     }
   }
 }
