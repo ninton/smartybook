@@ -166,12 +166,8 @@ export default class PhotoGallery {
   changeActiveThumb(previousImageIndex, nextImageIndex) {
     if (!this.thumbArea) return;
     const thumbBoxes = this.thumbArea.children;
-    if (thumbBoxes[previousImageIndex]) {
-      thumbBoxes[previousImageIndex].removeAttribute('data-active');
-    }
-    if (thumbBoxes[nextImageIndex]) {
-      thumbBoxes[nextImageIndex].setAttribute('data-active', '');
-    }
+    thumbBoxes[previousImageIndex]?.removeAttribute('data-active');
+    thumbBoxes[nextImageIndex]?.setAttribute('data-active', '');
   }
 
   /**
@@ -182,11 +178,11 @@ export default class PhotoGallery {
     this.clearTimer();
 
     if (opacityPercent < 95) {
-      opacityPercent = Math.ceil(opacityPercent * 1.1);
-      PhotoGallery.changeOpacity(this.mainImageBox, opacityPercent);
-      this.currentOpacityPercent = opacityPercent;
+      const nextOpacityPercent = Math.ceil(opacityPercent * 1.1);
+      PhotoGallery.changeOpacity(this.mainImageBox, nextOpacityPercent);
+      this.currentOpacityPercent = nextOpacityPercent;
       this.timerId = setTimeout(() => {
-        this.fadeIn(opacityPercent);
+        this.fadeIn(nextOpacityPercent);
       }, 1);
     } else {
       this.currentOpacityPercent = 100;
@@ -205,14 +201,14 @@ export default class PhotoGallery {
     this.clearTimer();
 
     if (opacityPercent > 5) {
-      opacityPercent = Math.floor((opacityPercent / 10) * 9);
-      PhotoGallery.changeOpacity(this.mainImageBox, opacityPercent);
-      this.currentOpacityPercent = opacityPercent;
+      const nextOpacityPercent = Math.floor((opacityPercent / 10) * 9);
+      PhotoGallery.changeOpacity(this.mainImageBox, nextOpacityPercent);
+      this.currentOpacityPercent = nextOpacityPercent;
       this.timerId = setTimeout(() => {
-        this.fadeOut(opacityPercent);
+        this.fadeOut(nextOpacityPercent);
       }, 1);
     } else {
-      const nextImageIndex = this.currentImageIndex < this.imagePathList.length - 1 ? this.currentImageIndex + 1 : 0;
+      const nextImageIndex = (this.currentImageIndex + 1) % this.imagePathList.length;
       this.currentOpacityPercent = 0;
       this.changeActiveThumb(this.currentImageIndex, nextImageIndex);
       this.changeMainImage(nextImageIndex);
