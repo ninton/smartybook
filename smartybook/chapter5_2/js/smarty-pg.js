@@ -6,9 +6,9 @@ export default class SmartyPG {
   /**
    * @param {string[]} images 画像パスの配列
    * @param {string} slideFlag スライドショー初期状態 ('on' | 'off')
-   * @param {number} slideTerm 切り替え間隔（ミリ秒）
+   * @param {number} slideIntervalMilliseconds 切り替え間隔（ミリ秒）
    */
-  constructor(images, slideFlag, slideTerm) {
+  constructor(images, slideFlag, slideIntervalMilliseconds) {
     this.mainImg = /** @type {HTMLElement | null} */ (document.querySelector('[data-js="main-image-box"]'));
     this.thumbArea = /** @type {HTMLElement | null} */ (document.querySelector('[data-js="thumb-area"]'));
     this.slideToggle = /** @type {HTMLAnchorElement | null} */ (document.querySelector('[data-js="slide-toggle"]'));
@@ -20,7 +20,7 @@ export default class SmartyPG {
     this.imgsLength = images.length;
     this.nLoaded = 0;
     this.slideFlag = slideFlag;
-    this.slideTerm = slideTerm;
+    this.slideIntervalMilliseconds = slideIntervalMilliseconds;
 
     /** @type {ReturnType<typeof setTimeout> | null} */
     this.timer = null;
@@ -206,7 +206,7 @@ export default class SmartyPG {
       SmartyPG.changeOpacity(this.mainImg, 100);
       this.timer = setTimeout(() => {
         this.fadeout(100);
-      }, this.slideTerm);
+      }, this.slideIntervalMilliseconds);
     }
   }
 
