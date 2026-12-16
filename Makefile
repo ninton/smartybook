@@ -134,8 +134,8 @@ _vrt-up:
 
 .PHONY: vrt
 vrt: $(STATE_DIR)/.playwright-chromium-installed _vrt-up
-	pnpm exec playwright test
+	pnpm run vrt
 
 .PHONY: vrt-update
 vrt-update: $(STATE_DIR)/.playwright-chromium-installed _vrt-up
-	pnpm exec playwright test --update-snapshots
+	pnpm run vrt:update

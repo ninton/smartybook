@@ -66,7 +66,7 @@
 - `make php-lint`（PHPStan 静的解析）
 - `make php-test`（Pest 単体テスト、Smarty テンプレートのコンパイルチェック）
 - `make php-test-golden-master`（ゴールデンマスターテスト実行。接続先の `myapp_db` を削除・再作成します。破棄可能な検証環境でのみ実行する）
-- `make vrt`（ビジュアルリグレッションテスト）
+- `make vrt`（ビジュアルリグレッションテスト。実行前に接続先の `myapp_db` と CSV を初期化します。破棄可能な検証環境でのみ実行する）
 
 ※ `make php-test-golden-master-update`・`make vrt-update` は、意図した仕様変更・表示変更や期待値・基準画像の更新が明確な場合のみ使用し、原則として安易に実行しない。
 
@@ -77,7 +77,7 @@
 - `hadolint docker/php-web/Dockerfile`（Dockerfile Lint）
 - `pnpm run format:fix .`（JS / CSS / MD / YAML / JSON フォーマット）
 - `pnpm run lint:css:fix`（Stylelint 自動更新）
-- `make vrt`（ビジュアルリグレッションテスト）
+- `make vrt`（ビジュアルリグレッションテスト。実行前に接続先の `myapp_db` と CSV を初期化します。破棄可能な検証環境でのみ実行する）
 
 ## 6. AI 自動開発ループのラベル運用ルール
 
