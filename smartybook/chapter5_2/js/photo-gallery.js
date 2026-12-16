@@ -18,7 +18,7 @@ export default class PhotoGallery {
     this.nowNum = 0;
     this.imagePathList = imagePathList;
     this.imagePathCount = imagePathList.length;
-    this.nLoaded = 0;
+    this.loadedImageCount = 0;
     this.isAutoPlay = isAutoPlay;
     this.slideIntervalMilliseconds = slideIntervalMilliseconds;
 
@@ -58,7 +58,7 @@ export default class PhotoGallery {
 
   /** 画像ロード完了時のハンドラ */
   handleImageLoad() {
-    if (++this.nLoaded >= this.imagePathCount) {
+    if (++this.loadedImageCount >= this.imagePathCount) {
       if (this.timerId) clearTimeout(this.timerId);
       this.createThumbnails();
       this.setupController();
