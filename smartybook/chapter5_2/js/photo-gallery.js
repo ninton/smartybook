@@ -4,11 +4,11 @@
  */
 export default class PhotoGallery {
   /**
-   * @param {string[]} images 画像パスの配列
+   * @param {string[]} imagePathList 画像パスの配列
    * @param {boolean} isAutoPlay スライドショー自動再生の初期状態
    * @param {number} slideIntervalMilliseconds 切り替え間隔（ミリ秒）
    */
-  constructor(images, isAutoPlay, slideIntervalMilliseconds) {
+  constructor(imagePathList, isAutoPlay, slideIntervalMilliseconds) {
     this.mainImg = /** @type {HTMLElement | null} */ (document.querySelector('[data-js="main-image-box"]'));
     this.thumbArea = /** @type {HTMLElement | null} */ (document.querySelector('[data-js="thumb-area"]'));
     this.slideToggle = /** @type {HTMLAnchorElement | null} */ (document.querySelector('[data-js="slide-toggle"]'));
@@ -16,8 +16,8 @@ export default class PhotoGallery {
     /** @type {HTMLImageElement[]} */
     this.imgArray = [];
     this.nowNum = 0;
-    this.imgs = images;
-    this.imgsLength = images.length;
+    this.imgs = imagePathList;
+    this.imgsLength = imagePathList.length;
     this.nLoaded = 0;
     this.isAutoPlay = isAutoPlay;
     this.slideIntervalMilliseconds = slideIntervalMilliseconds;
@@ -28,7 +28,7 @@ export default class PhotoGallery {
 
     if (!this.mainImg) return;
 
-    if (images.length > 0) {
+    if (imagePathList.length > 0) {
       this.mainImg.textContent = 'Now Loading...';
       this.preloadImg();
     } else {

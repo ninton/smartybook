@@ -11,7 +11,7 @@ $slideIntervalMilliseconds = '5000';
 
 // ----- メイン処理・データ操作 -----
 // 画像ファイルパスを取得（配列）
-$images = glob("$imageDir*.{jpg,png,gif}", GLOB_BRACE);
+$imagePathList = glob("$imageDir*.{jpg,png,gif}", GLOB_BRACE);
 
 // ----- テンプレートエンジンの初期化とアサイン・描画 -----
 header('Content-Type: text/javascript; charset=utf-8');
@@ -22,7 +22,7 @@ $smarty = SmartyFactory::create();
 $smarty->setLeftDelimiter('{{');
 $smarty->setRightDelimiter('}}');
 // テンプレート変数の割り当て
-$smarty->assign('images', $images);
+$smarty->assign('imagePathList', $imagePathList);
 $smarty->assign('isAutoPlay', $isAutoPlay);
 $smarty->assign('slideIntervalMilliseconds', $slideIntervalMilliseconds);
 $smarty->display('pages/chapter5_2/photo_gallery.js.tpl');
