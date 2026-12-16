@@ -43,16 +43,16 @@ export default class PhotoGallery {
       if (this.mainImageBox) this.mainImageBox.textContent = 'Timeout.';
     }, 5000);
 
-    const images = this.imagePathList;
-    const imagesLength = this.imagePathCount;
-    const imgArray = this.imgTagList;
+    const imagePathList = this.imagePathList;
+    const imagePathCount = this.imagePathCount;
+    const imgTagList = this.imgTagList;
 
-    for (let i = 0; i < imagesLength; i++) {
-      imgArray[i] = new Image();
-      imgArray[i].onload = () => {
+    for (let i = 0; i < imagePathCount; i++) {
+      imgTagList[i] = new Image();
+      imgTagList[i].onload = () => {
         this.checkImgLoading();
       };
-      imgArray[i].src = images[i];
+      imgTagList[i].src = imagePathList[i];
     }
   }
 
@@ -74,11 +74,11 @@ export default class PhotoGallery {
   createThumbImg() {
     if (!this.thumbArea) return;
 
-    const imagesLength = this.imagePathCount;
-    const imgArray = this.imgTagList;
+    const imagePathCount = this.imagePathCount;
+    const imgTagList = this.imgTagList;
     const thumbArea = this.thumbArea;
 
-    for (let i = 0; i < imagesLength; i++) {
+    for (let i = 0; i < imagePathCount; i++) {
       const thumbBox = document.createElement('div');
       thumbArea.appendChild(thumbBox);
 
@@ -110,7 +110,7 @@ export default class PhotoGallery {
       const thumbObjW = thumbAW * 3;
       const thumbObjH = thumbAH * 3;
 
-      const thumbObj = imgArray[i];
+      const thumbObj = imgTagList[i];
       const aspect = thumbObj.height / thumbObj.width;
 
       if (aspect <= 0) {
