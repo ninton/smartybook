@@ -37,7 +37,7 @@ export default class PhotoGallery {
 
   /** 画像のプリロード */
   preloadImages() {
-    if (this.timerId) clearTimeout(this.timerId);
+    this.clearTimer();
     this.timerId = setTimeout(() => {
       if (this.mainImageBox) this.mainImageBox.textContent = 'Timeout.';
     }, 5000);
@@ -59,7 +59,7 @@ export default class PhotoGallery {
   handleImageLoad() {
     ++this.loadedImageCount;
     if (this.loadedImageCount >= this.imagePathList.length) {
-      if (this.timerId) clearTimeout(this.timerId);
+      this.clearTimer();
       this.createThumbnails();
       this.setupController();
       if (this.mainImageBox) {
@@ -86,7 +86,7 @@ export default class PhotoGallery {
 
       thumbAnchor.onclick = () => {
         PhotoGallery.changeOpacity(thumbAnchor, 100);
-        if (this.timerId) clearTimeout(this.timerId);
+        this.clearTimer();
         this.changeActiveThumb(this.currentImageIndex, imageIndex);
         this.changeMainImage(imageIndex);
         this.currentImageIndex = imageIndex;
@@ -138,7 +138,7 @@ export default class PhotoGallery {
     controllerObj.hidden = false;
 
     controllerObj.onclick = () => {
-      if (this.timerId) clearTimeout(this.timerId);
+      this.clearTimer();
 
       this.isAutoPlay = !this.isAutoPlay;
       if (this.isAutoPlay) {
@@ -188,7 +188,7 @@ export default class PhotoGallery {
    * @param {number} opacityPercent
    */
   fadeIn(opacityPercent) {
-    if (this.timerId) clearTimeout(this.timerId);
+    this.clearTimer();
 
     if (opacityPercent < 95) {
       opacityPercent = Math.ceil(opacityPercent * 1.1);
@@ -211,7 +211,7 @@ export default class PhotoGallery {
    * @param {number} opacityPercent
    */
   fadeOut(opacityPercent) {
-    if (this.timerId) clearTimeout(this.timerId);
+    this.clearTimer();
 
     if (opacityPercent > 5) {
       opacityPercent = Math.floor((opacityPercent / 10) * 9);
@@ -230,25 +230,21 @@ export default class PhotoGallery {
     }
   }
 
+  /** 実行中のタイマーを解除する */
+  clearTimer() {
+    if (this.timerId !== null) {
+      clearTimeout(this.timerId);
+      this.timerId = null;
+    }
+  }
+
   /**
    * 透明度変更（スタティックメソッド）
-   * @param {HTMLElement | string | null} e
+   * @param {HTMLElement | null} element
    * @param {number} opacityPercent
    */
-  static changeOpacity(e, opacityPercent) {
-    if (!e) return;
-    /** @type {CSSStyleDeclaration | null} */
-    let style = null;
-
-    if (typeof e === 'string') {
-      const elem = document.getElementById(e);
-      if (elem) style = elem.style;
-    } else if (typeof e === 'object' && 'style' in e) {
-      style = e.style;
-    }
-
-    if (style) {
-      style.opacity = String(opacityPercent / 100);
-    }
+  static changeOpacity(element, opacityPercent) {
+    if (!element) return;
+    element.style.opacity = String(opacityPercent / 100);
   }
 }
