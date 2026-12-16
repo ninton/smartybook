@@ -9,43 +9,43 @@ export default class PhotoGallery {
    * @param {number} slideIntervalMilliseconds 切り替え間隔（ミリ秒）
    */
   constructor(imagePathList, isAutoPlay, slideIntervalMilliseconds) {
-    this.mainImg = /** @type {HTMLElement | null} */ (document.querySelector('[data-js="main-image-box"]'));
+    this.mainImageBox = /** @type {HTMLElement | null} */ (document.querySelector('[data-js="main-image-box"]'));
     this.thumbArea = /** @type {HTMLElement | null} */ (document.querySelector('[data-js="thumb-area"]'));
     this.slideToggle = /** @type {HTMLAnchorElement | null} */ (document.querySelector('[data-js="slide-toggle"]'));
 
     /** @type {HTMLImageElement[]} */
-    this.imgArray = [];
+    this.imgTagList = [];
     this.nowNum = 0;
-    this.imgs = imagePathList;
-    this.imgsLength = imagePathList.length;
+    this.imagePathList = imagePathList;
+    this.imagePathCount = imagePathList.length;
     this.nLoaded = 0;
     this.isAutoPlay = isAutoPlay;
     this.slideIntervalMilliseconds = slideIntervalMilliseconds;
 
     /** @type {ReturnType<typeof setTimeout> | null} */
-    this.timer = null;
+    this.timerId = null;
     this.nowOpa = 0;
 
-    if (!this.mainImg) return;
+    if (!this.mainImageBox) return;
 
     if (imagePathList.length > 0) {
-      this.mainImg.textContent = 'Now Loading...';
+      this.mainImageBox.textContent = 'Now Loading...';
       this.preloadImg();
     } else {
-      this.mainImg.textContent = 'There is no image.';
+      this.mainImageBox.textContent = 'There is no image.';
     }
   }
 
   /** 画像のプリロード */
   preloadImg() {
-    if (this.timer) clearTimeout(this.timer);
-    this.timer = setTimeout(() => {
-      if (this.mainImg) this.mainImg.textContent = 'Timeout.';
+    if (this.timerId) clearTimeout(this.timerId);
+    this.timerId = setTimeout(() => {
+      if (this.mainImageBox) this.mainImageBox.textContent = 'Timeout.';
     }, 5000);
 
-    const images = this.imgs;
-    const imagesLength = this.imgsLength;
-    const imgArray = this.imgArray;
+    const images = this.imagePathList;
+    const imagesLength = this.imagePathCount;
+    const imgArray = this.imgTagList;
 
     for (let i = 0; i < imagesLength; i++) {
       imgArray[i] = new Image();
@@ -58,12 +58,12 @@ export default class PhotoGallery {
 
   /** 画像ロードのチェック */
   checkImgLoading() {
-    if (++this.nLoaded >= this.imgsLength) {
-      if (this.timer) clearTimeout(this.timer);
+    if (++this.nLoaded >= this.imagePathCount) {
+      if (this.timerId) clearTimeout(this.timerId);
       this.createThumbImg();
       this.setupController();
-      if (this.mainImg) {
-        this.mainImg.textContent = '';
+      if (this.mainImageBox) {
+        this.mainImageBox.textContent = '';
         this.createMainImg();
       }
       this.fadein(1);
@@ -74,8 +74,8 @@ export default class PhotoGallery {
   createThumbImg() {
     if (!this.thumbArea) return;
 
-    const imagesLength = this.imgsLength;
-    const imgArray = this.imgArray;
+    const imagesLength = this.imagePathCount;
+    const imgArray = this.imgTagList;
     const thumbArea = this.thumbArea;
 
     for (let i = 0; i < imagesLength; i++) {
@@ -92,7 +92,7 @@ export default class PhotoGallery {
       anchorElement.onclick = (e) => {
         const target = /** @type {HTMLAnchorElement & { num: number }} */ (e.currentTarget);
         PhotoGallery.changeOpacity(target, 100);
-        if (this.timer) clearTimeout(this.timer);
+        if (this.timerId) clearTimeout(this.timerId);
         this.changeActiveThumb(this.nowNum, target.num);
         this.changeImg(target.num);
         this.nowNum = target.num;
@@ -144,7 +144,7 @@ export default class PhotoGallery {
     controllerObj.hidden = false;
 
     controllerObj.onclick = () => {
-      if (this.timer) clearTimeout(this.timer);
+      if (this.timerId) clearTimeout(this.timerId);
 
       this.isAutoPlay = !this.isAutoPlay;
       if (this.isAutoPlay) {
@@ -157,9 +157,9 @@ export default class PhotoGallery {
 
   /** メインイメージ作成 */
   createMainImg() {
-    if (!this.mainImg) return;
+    if (!this.mainImageBox) return;
 
-    PhotoGallery.changeOpacity(this.mainImg, 0);
+    PhotoGallery.changeOpacity(this.mainImageBox, 0);
     this.changeImg(0);
   }
 
@@ -168,8 +168,8 @@ export default class PhotoGallery {
    * @param {number} num
    */
   changeImg(num) {
-    if (this.mainImg) {
-      this.mainImg.style.backgroundImage = `url(${this.imgs[num]})`;
+    if (this.mainImageBox) {
+      this.mainImageBox.style.backgroundImage = `url(${this.imagePathList[num]})`;
     }
   }
 
@@ -194,19 +194,19 @@ export default class PhotoGallery {
    * @param {number} opa
    */
   fadein(opa) {
-    if (this.timer) clearTimeout(this.timer);
+    if (this.timerId) clearTimeout(this.timerId);
 
     if (opa < 95) {
       opa = Math.ceil(opa * 1.1);
-      PhotoGallery.changeOpacity(this.mainImg, opa);
+      PhotoGallery.changeOpacity(this.mainImageBox, opa);
       this.nowOpa = opa;
-      this.timer = setTimeout(() => {
+      this.timerId = setTimeout(() => {
         this.fadein(opa);
       }, 1);
     } else {
       this.nowOpa = 100;
-      PhotoGallery.changeOpacity(this.mainImg, 100);
-      this.timer = setTimeout(() => {
+      PhotoGallery.changeOpacity(this.mainImageBox, 100);
+      this.timerId = setTimeout(() => {
         this.fadeout(100);
       }, this.slideIntervalMilliseconds);
     }
@@ -217,17 +217,17 @@ export default class PhotoGallery {
    * @param {number} opa
    */
   fadeout(opa) {
-    if (this.timer) clearTimeout(this.timer);
+    if (this.timerId) clearTimeout(this.timerId);
 
     if (opa > 5) {
       opa = Math.floor((opa / 10) * 9);
-      PhotoGallery.changeOpacity(this.mainImg, opa);
+      PhotoGallery.changeOpacity(this.mainImageBox, opa);
       this.nowOpa = opa;
-      this.timer = setTimeout(() => {
+      this.timerId = setTimeout(() => {
         this.fadeout(opa);
       }, 1);
     } else {
-      const newNum = this.nowNum < this.imgsLength - 1 ? this.nowNum + 1 : 0;
+      const newNum = this.nowNum < this.imagePathCount - 1 ? this.nowNum + 1 : 0;
       this.nowOpa = 0;
       this.changeActiveThumb(this.nowNum, newNum);
       this.changeImg(newNum);
