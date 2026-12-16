@@ -62,10 +62,7 @@ export default class PhotoGallery {
       this.clearTimer();
       this.createThumbnails();
       this.setupController();
-      if (this.mainImageBox) {
-        this.mainImageBox.textContent = '';
-        this.setupMainImage();
-      }
+      this.setupMainImage();
       this.fadeIn(1);
     }
   }
@@ -74,12 +71,9 @@ export default class PhotoGallery {
   createThumbnails() {
     if (!this.thumbArea) return;
 
-    const imageElementList = this.imageElementList;
-    const thumbArea = this.thumbArea;
-
-    for (let imageIndex = 0; imageIndex < this.imagePathList.length; imageIndex++) {
+    for (const [imageIndex, thumbObj] of this.imageElementList.entries()) {
       const thumbBox = document.createElement('div');
-      thumbArea.appendChild(thumbBox);
+      this.thumbArea.appendChild(thumbBox);
 
       const thumbAnchor = document.createElement('a');
       thumbAnchor.setAttribute('href', 'javascript:void(0);');
@@ -94,17 +88,13 @@ export default class PhotoGallery {
       };
       thumbBox.appendChild(thumbAnchor);
 
-      const defaultView = document.defaultView;
-      if (!defaultView) continue;
-
-      const thumbAStyle = defaultView.getComputedStyle(thumbAnchor, '');
+      const thumbAStyle = window.getComputedStyle(thumbAnchor);
       const thumbAW = parseFloat(thumbAStyle.width) || 0;
       const thumbAH = parseFloat(thumbAStyle.height) || 0;
 
       const thumbObjW = thumbAW * 3;
       const thumbObjH = thumbAH * 3;
 
-      const thumbObj = imageElementList[imageIndex];
       const aspect = thumbObj.height / thumbObj.width;
 
       if (aspect <= 0) {
@@ -153,6 +143,7 @@ export default class PhotoGallery {
   setupMainImage() {
     if (!this.mainImageBox) return;
 
+    this.mainImageBox.textContent = '';
     PhotoGallery.changeOpacity(this.mainImageBox, 0);
     this.changeMainImage(0);
   }
