@@ -15,7 +15,7 @@ export default class PhotoGallery {
 
     /** @type {HTMLImageElement[]} */
     this.imageElementList = [];
-    this.nowNum = 0;
+    this.currentImageIndex = 0;
     this.imagePathList = imagePathList;
     this.imagePathCount = imagePathList.length;
     this.loadedImageCount = 0;
@@ -78,39 +78,34 @@ export default class PhotoGallery {
     const imageElementList = this.imageElementList;
     const thumbArea = this.thumbArea;
 
-    for (let i = 0; i < imagePathCount; i++) {
+    for (let imageIndex = 0; imageIndex < imagePathCount; imageIndex++) {
       const thumbBox = document.createElement('div');
       thumbArea.appendChild(thumbBox);
 
       const thumbAnchor = document.createElement('a');
       thumbAnchor.setAttribute('href', 'javascript:void(0);');
 
-      // カスタムプロパティへの代入を JSDoc で型付け
-      const anchorElement = /** @type {HTMLAnchorElement & { num: number }} */ (thumbAnchor);
-      anchorElement.num = i;
-
-      anchorElement.onclick = (e) => {
-        const target = /** @type {HTMLAnchorElement & { num: number }} */ (e.currentTarget);
-        PhotoGallery.changeOpacity(target, 100);
+      thumbAnchor.onclick = () => {
+        PhotoGallery.changeOpacity(thumbAnchor, 100);
         if (this.timerId) clearTimeout(this.timerId);
-        this.changeActiveThumb(this.nowNum, target.num);
-        this.changeMainImage(target.num);
-        this.nowNum = target.num;
+        this.changeActiveThumb(this.currentImageIndex, imageIndex);
+        this.changeMainImage(imageIndex);
+        this.currentImageIndex = imageIndex;
         if (this.isAutoPlay) this.fadeIn(1);
       };
-      thumbBox.appendChild(anchorElement);
+      thumbBox.appendChild(thumbAnchor);
 
       const defaultView = document.defaultView;
       if (!defaultView) continue;
 
-      const thumbAStyle = defaultView.getComputedStyle(anchorElement, '');
+      const thumbAStyle = defaultView.getComputedStyle(thumbAnchor, '');
       const thumbAW = parseFloat(thumbAStyle.width) || 0;
       const thumbAH = parseFloat(thumbAStyle.height) || 0;
 
       const thumbObjW = thumbAW * 3;
       const thumbObjH = thumbAH * 3;
 
-      const thumbObj = imageElementList[i];
+      const thumbObj = imageElementList[imageIndex];
       const aspect = thumbObj.height / thumbObj.width;
 
       if (aspect <= 0) {
@@ -124,9 +119,9 @@ export default class PhotoGallery {
       thumbObj.style.top = `${Math.floor((thumbAH - thumbObj.height) / 2)}px`;
       thumbObj.style.left = `${Math.floor((thumbAW - thumbObj.width) / 2)}px`;
 
-      anchorElement.appendChild(thumbObj);
+      thumbAnchor.appendChild(thumbObj);
     }
-    this.changeActiveThumb(this.nowNum, 0);
+    this.changeActiveThumb(this.currentImageIndex, 0);
   }
 
   /** コントロールボタン初期化 */
@@ -165,27 +160,27 @@ export default class PhotoGallery {
 
   /**
    * メインイメージ変更
-   * @param {number} num
+   * @param {number} imageIndex
    */
-  changeMainImage(num) {
+  changeMainImage(imageIndex) {
     if (this.mainImageBox) {
-      this.mainImageBox.style.backgroundImage = `url(${this.imagePathList[num]})`;
+      this.mainImageBox.style.backgroundImage = `url(${this.imagePathList[imageIndex]})`;
     }
   }
 
   /**
    * アクティブサムネイル変更
-   * @param {number} oldNum
-   * @param {number} newNum
+   * @param {number} previousImageIndex
+   * @param {number} nextImageIndex
    */
-  changeActiveThumb(oldNum, newNum) {
+  changeActiveThumb(previousImageIndex, nextImageIndex) {
     if (!this.thumbArea) return;
     const thumbBoxes = this.thumbArea.children;
-    if (thumbBoxes[oldNum]) {
-      thumbBoxes[oldNum].removeAttribute('data-active');
+    if (thumbBoxes[previousImageIndex]) {
+      thumbBoxes[previousImageIndex].removeAttribute('data-active');
     }
-    if (thumbBoxes[newNum]) {
-      thumbBoxes[newNum].setAttribute('data-active', '');
+    if (thumbBoxes[nextImageIndex]) {
+      thumbBoxes[nextImageIndex].setAttribute('data-active', '');
     }
   }
 
@@ -227,12 +222,12 @@ export default class PhotoGallery {
         this.fadeOut(opacityPercent);
       }, 1);
     } else {
-      const newNum = this.nowNum < this.imagePathCount - 1 ? this.nowNum + 1 : 0;
+      const nextImageIndex = this.currentImageIndex < this.imagePathCount - 1 ? this.currentImageIndex + 1 : 0;
       this.currentOpacityPercent = 0;
-      this.changeActiveThumb(this.nowNum, newNum);
-      this.changeMainImage(newNum);
+      this.changeActiveThumb(this.currentImageIndex, nextImageIndex);
+      this.changeMainImage(nextImageIndex);
       this.fadeIn(1);
-      this.nowNum = newNum;
+      this.currentImageIndex = nextImageIndex;
     }
   }
 
