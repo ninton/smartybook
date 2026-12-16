@@ -17,7 +17,6 @@ export default class PhotoGallery {
     this.imageElementList = [];
     this.currentImageIndex = 0;
     this.imagePathList = imagePathList;
-    this.imagePathCount = imagePathList.length;
     this.loadedImageCount = 0;
     this.isAutoPlay = isAutoPlay;
     this.slideIntervalMilliseconds = slideIntervalMilliseconds;
@@ -44,10 +43,9 @@ export default class PhotoGallery {
     }, 5000);
 
     const imagePathList = this.imagePathList;
-    const imagePathCount = this.imagePathCount;
     const imageElementList = this.imageElementList;
 
-    for (let i = 0; i < imagePathCount; i++) {
+    for (let i = 0; i < imagePathList.length; i++) {
       imageElementList[i] = new Image();
       imageElementList[i].onload = () => {
         this.handleImageLoad();
@@ -58,7 +56,7 @@ export default class PhotoGallery {
 
   /** 画像ロード完了時のハンドラ */
   handleImageLoad() {
-    if (++this.loadedImageCount >= this.imagePathCount) {
+    if (++this.loadedImageCount >= this.imagePathList.length) {
       if (this.timerId) clearTimeout(this.timerId);
       this.createThumbnails();
       this.setupController();
@@ -74,11 +72,10 @@ export default class PhotoGallery {
   createThumbnails() {
     if (!this.thumbArea) return;
 
-    const imagePathCount = this.imagePathCount;
     const imageElementList = this.imageElementList;
     const thumbArea = this.thumbArea;
 
-    for (let imageIndex = 0; imageIndex < imagePathCount; imageIndex++) {
+    for (let imageIndex = 0; imageIndex < this.imagePathList.length; imageIndex++) {
       const thumbBox = document.createElement('div');
       thumbArea.appendChild(thumbBox);
 
@@ -222,7 +219,7 @@ export default class PhotoGallery {
         this.fadeOut(opacityPercent);
       }, 1);
     } else {
-      const nextImageIndex = this.currentImageIndex < this.imagePathCount - 1 ? this.currentImageIndex + 1 : 0;
+      const nextImageIndex = this.currentImageIndex < this.imagePathList.length - 1 ? this.currentImageIndex + 1 : 0;
       this.currentOpacityPercent = 0;
       this.changeActiveThumb(this.currentImageIndex, nextImageIndex);
       this.changeMainImage(nextImageIndex);
