@@ -168,8 +168,8 @@ make php-test-golden-master    # ゴールデンマスターテスト実行
 
 make php-test-golden-master-update # ゴールデンマスターテストの期待値を更新する
 
-make vrt-update                # ビジュアルリグレッションテストの基準画像を作成・更新する（初回は先に実行）
-make vrt                       # Playwright ビジュアルリグレッションテスト実行（基準画像との差分を比較）
+make vrt                       # Playwright ビジュアルリグレッションテスト実行（通常はこちらを実行し、基準画像との差分を比較）
+make vrt-update                # ビジュアルリグレッションテストの基準画像を更新する（意図した表示変更時のみ実行）
 
 pnpm run format:fix .          # JS,CSS,MD,YML のフォーマット
 pnpm run lint:css              # Stylelint

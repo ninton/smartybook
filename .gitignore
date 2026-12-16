@@ -31,4 +31,3 @@ Thumbs.db
 # テスト・解析レポート
 /test-results/
 /playwright-report/
-/tests/VisualRegression/__screenshots__/
