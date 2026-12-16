@@ -68,7 +68,7 @@
 - `make php-test-golden-master`（ゴールデンマスターテスト実行。接続先の `myapp_db` を削除・再作成します。破棄可能な検証環境でのみ実行する）
 - `make vrt`（ビジュアルリグレッションテスト）
 
-※ `make php-test-golden-master-update` は、意図した仕様変更や期待値更新が明確な場合のみ使用し、原則として安易に実行しない。
+※ `make php-test-golden-master-update`・`make vrt-update` は、意図した仕様変更・表示変更や期待値・基準画像の更新が明確な場合のみ使用し、原則として安易に実行しない。
 
 ### その他ファイル
 
