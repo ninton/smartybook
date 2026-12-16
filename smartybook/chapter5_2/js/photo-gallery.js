@@ -46,17 +46,19 @@ export default class PhotoGallery {
     const imageElementList = this.imageElementList;
 
     for (let i = 0; i < imagePathList.length; i++) {
-      imageElementList[i] = new Image();
-      imageElementList[i].onload = () => {
+      const imageElement = new Image();
+      imageElement.onload = () => {
         this.handleImageLoad();
       };
-      imageElementList[i].src = imagePathList[i];
+      imageElement.src = imagePathList[i];
+      imageElementList[i] = imageElement;
     }
   }
 
   /** 画像ロード完了時のハンドラ */
   handleImageLoad() {
-    if (++this.loadedImageCount >= this.imagePathList.length) {
+    ++this.loadedImageCount;
+    if (this.loadedImageCount >= this.imagePathList.length) {
       if (this.timerId) clearTimeout(this.timerId);
       this.createThumbnails();
       this.setupController();
