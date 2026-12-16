@@ -30,14 +30,14 @@ export default class PhotoGallery {
 
     if (imagePathList.length > 0) {
       this.mainImageBox.textContent = 'Now Loading...';
-      this.preloadImg();
+      this.preloadImages();
     } else {
       this.mainImageBox.textContent = 'There is no image.';
     }
   }
 
   /** 画像のプリロード */
-  preloadImg() {
+  preloadImages() {
     if (this.timerId) clearTimeout(this.timerId);
     this.timerId = setTimeout(() => {
       if (this.mainImageBox) this.mainImageBox.textContent = 'Timeout.';
@@ -50,28 +50,28 @@ export default class PhotoGallery {
     for (let i = 0; i < imagePathCount; i++) {
       imageElementList[i] = new Image();
       imageElementList[i].onload = () => {
-        this.checkImgLoading();
+        this.handleImageLoad();
       };
       imageElementList[i].src = imagePathList[i];
     }
   }
 
-  /** 画像ロードのチェック */
-  checkImgLoading() {
+  /** 画像ロード完了時のハンドラ */
+  handleImageLoad() {
     if (++this.nLoaded >= this.imagePathCount) {
       if (this.timerId) clearTimeout(this.timerId);
-      this.createThumbImg();
+      this.createThumbnails();
       this.setupController();
       if (this.mainImageBox) {
         this.mainImageBox.textContent = '';
-        this.createMainImg();
+        this.setupMainImage();
       }
-      this.fadein(1);
+      this.fadeIn(1);
     }
   }
 
   /** サムネイル作成 */
-  createThumbImg() {
+  createThumbnails() {
     if (!this.thumbArea) return;
 
     const imagePathCount = this.imagePathCount;
@@ -94,9 +94,9 @@ export default class PhotoGallery {
         PhotoGallery.changeOpacity(target, 100);
         if (this.timerId) clearTimeout(this.timerId);
         this.changeActiveThumb(this.nowNum, target.num);
-        this.changeImg(target.num);
+        this.changeMainImage(target.num);
         this.nowNum = target.num;
-        if (this.isAutoPlay) this.fadein(1);
+        if (this.isAutoPlay) this.fadeIn(1);
       };
       thumbBox.appendChild(anchorElement);
 
@@ -148,26 +148,26 @@ export default class PhotoGallery {
 
       this.isAutoPlay = !this.isAutoPlay;
       if (this.isAutoPlay) {
-        this.fadeout(this.nowOpa);
+        this.fadeOut(this.nowOpa);
       }
 
       updateControllerState();
     };
   }
 
-  /** メインイメージ作成 */
-  createMainImg() {
+  /** メインイメージ初期化 */
+  setupMainImage() {
     if (!this.mainImageBox) return;
 
     PhotoGallery.changeOpacity(this.mainImageBox, 0);
-    this.changeImg(0);
+    this.changeMainImage(0);
   }
 
   /**
    * メインイメージ変更
    * @param {number} num
    */
-  changeImg(num) {
+  changeMainImage(num) {
     if (this.mainImageBox) {
       this.mainImageBox.style.backgroundImage = `url(${this.imagePathList[num]})`;
     }
@@ -193,7 +193,7 @@ export default class PhotoGallery {
    * フェードイン
    * @param {number} opa
    */
-  fadein(opa) {
+  fadeIn(opa) {
     if (this.timerId) clearTimeout(this.timerId);
 
     if (opa < 95) {
@@ -201,13 +201,13 @@ export default class PhotoGallery {
       PhotoGallery.changeOpacity(this.mainImageBox, opa);
       this.nowOpa = opa;
       this.timerId = setTimeout(() => {
-        this.fadein(opa);
+        this.fadeIn(opa);
       }, 1);
     } else {
       this.nowOpa = 100;
       PhotoGallery.changeOpacity(this.mainImageBox, 100);
       this.timerId = setTimeout(() => {
-        this.fadeout(100);
+        this.fadeOut(100);
       }, this.slideIntervalMilliseconds);
     }
   }
@@ -216,7 +216,7 @@ export default class PhotoGallery {
    * フェードアウト
    * @param {number} opa
    */
-  fadeout(opa) {
+  fadeOut(opa) {
     if (this.timerId) clearTimeout(this.timerId);
 
     if (opa > 5) {
@@ -224,14 +224,14 @@ export default class PhotoGallery {
       PhotoGallery.changeOpacity(this.mainImageBox, opa);
       this.nowOpa = opa;
       this.timerId = setTimeout(() => {
-        this.fadeout(opa);
+        this.fadeOut(opa);
       }, 1);
     } else {
       const newNum = this.nowNum < this.imagePathCount - 1 ? this.nowNum + 1 : 0;
       this.nowOpa = 0;
       this.changeActiveThumb(this.nowNum, newNum);
-      this.changeImg(newNum);
-      this.fadein(1);
+      this.changeMainImage(newNum);
+      this.fadeIn(1);
       this.nowNum = newNum;
     }
   }
