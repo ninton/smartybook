@@ -193,6 +193,8 @@ cases:
   - id: chapter4_5-index
     title: "chapter4_5/index"
     path: "/smartybook/chapter4_5/index.php"
+    mask:
+      - "#header img"
 
   # chapter4_6
   - id: chapter4_6-index
