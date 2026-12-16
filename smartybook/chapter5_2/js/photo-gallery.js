@@ -14,7 +14,7 @@ export default class PhotoGallery {
     this.slideToggle = /** @type {HTMLAnchorElement | null} */ (document.querySelector('[data-js="slide-toggle"]'));
 
     /** @type {HTMLImageElement[]} */
-    this.imgTagList = [];
+    this.imageElementList = [];
     this.nowNum = 0;
     this.imagePathList = imagePathList;
     this.imagePathCount = imagePathList.length;
@@ -45,14 +45,14 @@ export default class PhotoGallery {
 
     const imagePathList = this.imagePathList;
     const imagePathCount = this.imagePathCount;
-    const imgTagList = this.imgTagList;
+    const imageElementList = this.imageElementList;
 
     for (let i = 0; i < imagePathCount; i++) {
-      imgTagList[i] = new Image();
-      imgTagList[i].onload = () => {
+      imageElementList[i] = new Image();
+      imageElementList[i].onload = () => {
         this.checkImgLoading();
       };
-      imgTagList[i].src = imagePathList[i];
+      imageElementList[i].src = imagePathList[i];
     }
   }
 
@@ -75,7 +75,7 @@ export default class PhotoGallery {
     if (!this.thumbArea) return;
 
     const imagePathCount = this.imagePathCount;
-    const imgTagList = this.imgTagList;
+    const imageElementList = this.imageElementList;
     const thumbArea = this.thumbArea;
 
     for (let i = 0; i < imagePathCount; i++) {
@@ -110,7 +110,7 @@ export default class PhotoGallery {
       const thumbObjW = thumbAW * 3;
       const thumbObjH = thumbAH * 3;
 
-      const thumbObj = imgTagList[i];
+      const thumbObj = imageElementList[i];
       const aspect = thumbObj.height / thumbObj.width;
 
       if (aspect <= 0) {
