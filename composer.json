@@ -22,21 +22,16 @@
       "git checkout -- smartybook/*/data/entries.csv smartybook/*/data.csv smartybook/chapter5_6/_write/mylist/1.txt",
       "chmod 0666 smartybook/*/data/entries.csv smartybook/*/data.csv smartybook/chapter5_6/_write/mylist/1.txt"
     ],
+    "data:reset": ["@db:reset", "@csv:reset"],
     "lint": "phpstan analyse --configuration=phpstan.dist.neon --memory-limit=-1",
     "lint:baseline": "phpstan analyse --configuration=phpstan.dist.neon --memory-limit=-1 --generate-baseline=phpstan-baseline.neon  --allow-empty-baseline",
     "lint:fix": "phpstan analyse --configuration=phpstan.dist.neon --memory-limit=-1 --fix",
     "lint:fresh": "phpstan clear-result-cache && phpstan analyse --configuration phpstan.dist.neon --memory-limit 1G",
     "smarty-lint": "php vendor/smarty/smarty-lint/smartyl --rules=smarty-lint.rules.xml",
     "test": "vendor/bin/pest --colors=always app smartybook tests/Integration",
-    "test:golden-master": [
-      "@db:reset",
-      "@csv:reset",
-      "./vendor/bin/pest --colors=always tests/GoldenMaster",
-      "@csv:reset"
-    ],
+    "test:golden-master": ["@data:reset", "./vendor/bin/pest --colors=always tests/GoldenMaster", "@csv:reset"],
     "test:golden-master-update": [
-      "@db:reset",
-      "@csv:reset",
+      "@data:reset",
       "SHOULD_UPDATE_GOLDEN_MASTER=1 ./vendor/bin/pest --colors=always tests/GoldenMaster",
       "@csv:reset"
     ],

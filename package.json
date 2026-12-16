@@ -9,9 +9,10 @@
     "lint:fix": "eslint --fix",
     "lint:css": "stylelint \"**/*.css\"",
     "lint:css:fix": "stylelint \"**/*.css\" --fix",
+    "data:reset": "docker compose exec php-web composer run-script data:reset",
     "ts-check": "tsc  -p tsconfig.json --noEmit",
-    "vrt": "playwright test",
-    "vrt:update": "playwright test --update-snapshots"
+    "vrt": "pnpm run data:reset && playwright test",
+    "vrt:update": "pnpm run data:reset && playwright test --update-snapshots"
   },
   "keywords": [],
   "author": "",
