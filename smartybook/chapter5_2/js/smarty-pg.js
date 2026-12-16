@@ -5,10 +5,10 @@
 export default class SmartyPG {
   /**
    * @param {string[]} images 画像パスの配列
-   * @param {string} slideFlag スライドショー初期状態 ('on' | 'off')
+   * @param {boolean} isAutoPlay スライドショー自動再生の初期状態
    * @param {number} slideIntervalMilliseconds 切り替え間隔（ミリ秒）
    */
-  constructor(images, slideFlag, slideIntervalMilliseconds) {
+  constructor(images, isAutoPlay, slideIntervalMilliseconds) {
     this.mainImg = /** @type {HTMLElement | null} */ (document.querySelector('[data-js="main-image-box"]'));
     this.thumbArea = /** @type {HTMLElement | null} */ (document.querySelector('[data-js="thumb-area"]'));
     this.slideToggle = /** @type {HTMLAnchorElement | null} */ (document.querySelector('[data-js="slide-toggle"]'));
@@ -19,7 +19,7 @@ export default class SmartyPG {
     this.imgs = images;
     this.imgsLength = images.length;
     this.nLoaded = 0;
-    this.slideFlag = slideFlag;
+    this.isAutoPlay = isAutoPlay;
     this.slideIntervalMilliseconds = slideIntervalMilliseconds;
 
     /** @type {ReturnType<typeof setTimeout> | null} */
@@ -96,7 +96,7 @@ export default class SmartyPG {
         this.changeActiveThumb(this.nowNum, target.num);
         this.changeImg(target.num);
         this.nowNum = target.num;
-        if (this.slideFlag === 'on') this.fadein(1);
+        if (this.isAutoPlay) this.fadein(1);
       };
       thumbBox.appendChild(anchorElement);
 
@@ -134,22 +134,24 @@ export default class SmartyPG {
     if (!this.slideToggle) return;
 
     const controllerObj = this.slideToggle;
-    controllerObj.dataset.state = this.slideFlag;
-    controllerObj.textContent = `SLIDE SHOW : ${this.slideFlag}`;
+    const updateControllerState = () => {
+      const state = this.isAutoPlay ? 'on' : 'off';
+      controllerObj.dataset.state = state;
+      controllerObj.textContent = `SLIDE SHOW : ${state}`;
+    };
+
+    updateControllerState();
     controllerObj.hidden = false;
 
     controllerObj.onclick = () => {
       if (this.timer) clearTimeout(this.timer);
 
-      if (this.slideFlag === 'on') {
-        this.slideFlag = 'off';
-      } else {
-        this.slideFlag = 'on';
+      this.isAutoPlay = !this.isAutoPlay;
+      if (this.isAutoPlay) {
         this.fadeout(this.nowOpa);
       }
 
-      controllerObj.dataset.state = this.slideFlag;
-      controllerObj.textContent = `SLIDE SHOW : ${this.slideFlag}`;
+      updateControllerState();
     };
   }
 
