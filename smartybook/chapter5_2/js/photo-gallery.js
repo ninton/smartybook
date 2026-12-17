@@ -2,11 +2,20 @@ const FADE_DURATION_MS = 250;
 const THUMB_SCALE = 3;
 
 /**
+ * HTMLImageElement.width/height 代入時相当の unsigned long 変換を行う
+ * @param {number} value
+ * @returns {number}
+ */
+function toUnsignedLong(value) {
+  return value >>> 0;
+}
+
+/**
  * サムネイル画像のサイズと中央揃えオフセットを算出する
  * @param {{ anchorWidth: number, anchorHeight: number, imageWidth: number, imageHeight: number, thumbScale: number }} params
  * @returns {{ width: number, height: number, top: number, left: number }}
  */
-function calculateThumbnailLayout({ anchorWidth, anchorHeight, imageWidth, imageHeight, thumbScale }) {
+export function calculateThumbnailLayout({ anchorWidth, anchorHeight, imageWidth, imageHeight, thumbScale }) {
   const scaledWidth = anchorWidth * thumbScale;
   const scaledHeight = anchorHeight * thumbScale;
   const aspect = imageHeight / imageWidth;
@@ -14,11 +23,11 @@ function calculateThumbnailLayout({ anchorWidth, anchorHeight, imageWidth, image
   let width;
   let height;
   if (aspect <= 0) {
-    width = Math.trunc(scaledWidth);
-    height = Math.trunc(scaledWidth * aspect);
+    width = toUnsignedLong(scaledWidth);
+    height = toUnsignedLong(scaledWidth * aspect);
   } else {
-    height = Math.trunc(scaledHeight);
-    width = Math.trunc(scaledHeight / aspect);
+    height = toUnsignedLong(scaledHeight);
+    width = toUnsignedLong(scaledHeight / aspect);
   }
 
   const top = Math.floor((anchorHeight - height) / 2);
