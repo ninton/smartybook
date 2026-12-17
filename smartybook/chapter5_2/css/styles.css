@@ -80,6 +80,12 @@ a {
   height: 360px;
   background: transparent no-repeat center center;
   overflow: hidden;
+  opacity: 1;
+  transition: opacity 0.25s ease;
+}
+
+#main-image-box[data-fading] {
+  opacity: 0;
 }
 
 #photo-gallery-controller {
