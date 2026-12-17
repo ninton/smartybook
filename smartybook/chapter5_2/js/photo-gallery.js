@@ -1,4 +1,31 @@
 const FADE_DURATION_MS = 250;
+const THUMB_SCALE = 3;
+
+/**
+ * サムネイル画像のサイズと中央揃えオフセットを算出する
+ * @param {{ anchorWidth: number, anchorHeight: number, imageWidth: number, imageHeight: number, thumbScale: number }} params
+ * @returns {{ width: number, height: number, top: number, left: number }}
+ */
+function calculateThumbnailLayout({ anchorWidth, anchorHeight, imageWidth, imageHeight, thumbScale }) {
+  const scaledWidth = anchorWidth * thumbScale;
+  const scaledHeight = anchorHeight * thumbScale;
+  const aspect = imageHeight / imageWidth;
+
+  let width;
+  let height;
+  if (aspect <= 0) {
+    width = Math.trunc(scaledWidth);
+    height = Math.trunc(scaledWidth * aspect);
+  } else {
+    height = Math.trunc(scaledHeight);
+    width = Math.trunc(scaledHeight / aspect);
+  }
+
+  const top = Math.floor((anchorHeight - height) / 2);
+  const left = Math.floor((anchorWidth - width) / 2);
+
+  return { width, height, top, left };
+}
 
 // noinspection JSUnusedGlobalSymbols tplでimportしています
 /**
@@ -90,21 +117,18 @@ export default class PhotoGallery {
       const thumbAnchorWidth = parseFloat(thumbAnchorStyle.width) || 0;
       const thumbAnchorHeight = parseFloat(thumbAnchorStyle.height) || 0;
 
-      const thumbObjW = thumbAnchorWidth * 3;
-      const thumbObjH = thumbAnchorHeight * 3;
+      const { width, height, top, left } = calculateThumbnailLayout({
+        anchorWidth: thumbAnchorWidth,
+        anchorHeight: thumbAnchorHeight,
+        imageWidth: thumbObj.width,
+        imageHeight: thumbObj.height,
+        thumbScale: THUMB_SCALE,
+      });
 
-      const aspect = thumbObj.height / thumbObj.width;
-
-      if (aspect <= 0) {
-        thumbObj.width = thumbObjW;
-        thumbObj.height = thumbObjW * aspect;
-      } else {
-        thumbObj.height = thumbObjH;
-        thumbObj.width = thumbObjH / aspect;
-      }
-
-      thumbObj.style.top = `${Math.floor((thumbAnchorHeight - thumbObj.height) / 2)}px`;
-      thumbObj.style.left = `${Math.floor((thumbAnchorWidth - thumbObj.width) / 2)}px`;
+      thumbObj.width = width;
+      thumbObj.height = height;
+      thumbObj.style.top = `${top}px`;
+      thumbObj.style.left = `${left}px`;
 
       thumbAnchor.appendChild(thumbObj);
     }
