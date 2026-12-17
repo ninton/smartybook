@@ -86,12 +86,12 @@ export default class PhotoGallery {
       };
       thumbBox.appendChild(thumbAnchor);
 
-      const thumbAStyle = window.getComputedStyle(thumbAnchor);
-      const thumbAW = parseFloat(thumbAStyle.width) || 0;
-      const thumbAH = parseFloat(thumbAStyle.height) || 0;
+      const thumbAnchorStyle = window.getComputedStyle(thumbAnchor);
+      const thumbAnchorWidth = parseFloat(thumbAnchorStyle.width) || 0;
+      const thumbAnchorHeight = parseFloat(thumbAnchorStyle.height) || 0;
 
-      const thumbObjW = thumbAW * 3;
-      const thumbObjH = thumbAH * 3;
+      const thumbObjW = thumbAnchorWidth * 3;
+      const thumbObjH = thumbAnchorHeight * 3;
 
       const aspect = thumbObj.height / thumbObj.width;
 
@@ -103,8 +103,8 @@ export default class PhotoGallery {
         thumbObj.width = thumbObjH / aspect;
       }
 
-      thumbObj.style.top = `${Math.floor((thumbAH - thumbObj.height) / 2)}px`;
-      thumbObj.style.left = `${Math.floor((thumbAW - thumbObj.width) / 2)}px`;
+      thumbObj.style.top = `${Math.floor((thumbAnchorHeight - thumbObj.height) / 2)}px`;
+      thumbObj.style.left = `${Math.floor((thumbAnchorWidth - thumbObj.width) / 2)}px`;
 
       thumbAnchor.appendChild(thumbObj);
     }
