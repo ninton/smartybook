@@ -43,17 +43,14 @@ export default class PhotoGallery {
       if (this.mainImageBox) this.mainImageBox.textContent = 'Timeout.';
     }, 5000);
 
-    const imagePathList = this.imagePathList;
-    const imageElementList = this.imageElementList;
-
-    for (let i = 0; i < imagePathList.length; i++) {
+    this.imageElementList = this.imagePathList.map((imagePath) => {
       const imageElement = new Image();
       imageElement.onload = () => {
         this.handleImageLoad();
       };
-      imageElement.src = imagePathList[i];
-      imageElementList[i] = imageElement;
-    }
+      imageElement.src = imagePath;
+      return imageElement;
+    });
   }
 
   /** 画像ロード完了時のハンドラ */
