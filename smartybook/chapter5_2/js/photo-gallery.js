@@ -1,3 +1,5 @@
+const FADE_DURATION_MS = 250;
+
 // noinspection JSUnusedGlobalSymbols tplでimportしています
 /**
  * スライドショーギャラリー管理クラス
@@ -23,7 +25,6 @@ export default class PhotoGallery {
 
     /** @type {ReturnType<typeof setTimeout> | null} */
     this.timerId = null;
-    this.currentOpacityPercent = 0;
 
     if (!this.mainImageBox) return;
 
@@ -63,7 +64,10 @@ export default class PhotoGallery {
       this.createThumbnails();
       this.setupController();
       this.setupMainImage();
-      this.fadeIn(1);
+      requestAnimationFrame(() => {
+        delete this.mainImageBox?.dataset.fading;
+      });
+      this.scheduleNextSlide();
     }
   }
 
@@ -79,12 +83,9 @@ export default class PhotoGallery {
       thumbAnchor.setAttribute('href', 'javascript:void(0);');
 
       thumbAnchor.onclick = () => {
-        PhotoGallery.changeOpacity(thumbAnchor, 100);
         this.clearTimer();
-        this.changeActiveThumb(this.currentImageIndex, imageIndex);
-        this.changeMainImage(imageIndex);
-        this.currentImageIndex = imageIndex;
-        if (this.isAutoPlay) this.fadeIn(1);
+        this.showImage(imageIndex);
+        this.scheduleNextSlide();
       };
       thumbBox.appendChild(thumbAnchor);
 
@@ -132,7 +133,9 @@ export default class PhotoGallery {
 
       this.isAutoPlay = !this.isAutoPlay;
       if (this.isAutoPlay) {
-        this.fadeOut(this.currentOpacityPercent);
+        this.advanceSlide();
+      } else {
+        delete this.mainImageBox?.dataset.fading;
       }
 
       updateControllerState();
@@ -144,7 +147,7 @@ export default class PhotoGallery {
     if (!this.mainImageBox) return;
 
     this.mainImageBox.textContent = '';
-    PhotoGallery.changeOpacity(this.mainImageBox, 0);
+    this.mainImageBox.dataset.fading = '';
     this.changeMainImage(0);
   }
 
@@ -171,50 +174,37 @@ export default class PhotoGallery {
   }
 
   /**
-   * フェードイン
-   * @param {number} opacityPercent
+   * 指定インデックスの画像を表示する
+   * @param {number} imageIndex
    */
-  fadeIn(opacityPercent) {
-    this.clearTimer();
-
-    if (opacityPercent < 95) {
-      const nextOpacityPercent = Math.ceil(opacityPercent * 1.1);
-      PhotoGallery.changeOpacity(this.mainImageBox, nextOpacityPercent);
-      this.currentOpacityPercent = nextOpacityPercent;
-      this.timerId = setTimeout(() => {
-        this.fadeIn(nextOpacityPercent);
-      }, 1);
-    } else {
-      this.currentOpacityPercent = 100;
-      PhotoGallery.changeOpacity(this.mainImageBox, 100);
-      this.timerId = setTimeout(() => {
-        this.fadeOut(100);
-      }, this.slideIntervalMilliseconds);
-    }
+  showImage(imageIndex) {
+    this.changeActiveThumb(this.currentImageIndex, imageIndex);
+    this.changeMainImage(imageIndex);
+    this.currentImageIndex = imageIndex;
+    delete this.mainImageBox?.dataset.fading;
   }
 
-  /**
-   * フェードアウト
-   * @param {number} opacityPercent
-   */
-  fadeOut(opacityPercent) {
+  /** 次スライドへの遷移を予約する */
+  scheduleNextSlide() {
     this.clearTimer();
+    if (!this.isAutoPlay) return;
 
-    if (opacityPercent > 5) {
-      const nextOpacityPercent = Math.floor((opacityPercent / 10) * 9);
-      PhotoGallery.changeOpacity(this.mainImageBox, nextOpacityPercent);
-      this.currentOpacityPercent = nextOpacityPercent;
-      this.timerId = setTimeout(() => {
-        this.fadeOut(nextOpacityPercent);
-      }, 1);
-    } else {
+    this.timerId = setTimeout(() => {
+      this.advanceSlide();
+    }, this.slideIntervalMilliseconds);
+  }
+
+  /** フェードアウト後に次のスライドへ遷移する */
+  advanceSlide() {
+    if (!this.mainImageBox) return;
+
+    this.clearTimer();
+    this.mainImageBox.dataset.fading = '';
+    this.timerId = setTimeout(() => {
       const nextImageIndex = (this.currentImageIndex + 1) % this.imagePathList.length;
-      this.currentOpacityPercent = 0;
-      this.changeActiveThumb(this.currentImageIndex, nextImageIndex);
-      this.changeMainImage(nextImageIndex);
-      this.currentImageIndex = nextImageIndex;
-      this.fadeIn(1);
-    }
+      this.showImage(nextImageIndex);
+      this.scheduleNextSlide();
+    }, FADE_DURATION_MS);
   }
 
   /** 実行中のタイマーを解除する */
@@ -223,15 +213,5 @@ export default class PhotoGallery {
       clearTimeout(this.timerId);
       this.timerId = null;
     }
-  }
-
-  /**
-   * 透明度変更（スタティックメソッド）
-   * @param {HTMLElement | null} element
-   * @param {number} opacityPercent
-   */
-  static changeOpacity(element, opacityPercent) {
-    if (!element) return;
-    element.style.opacity = String(opacityPercent / 100);
   }
 }
