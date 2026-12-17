@@ -58,17 +58,17 @@ export default class PhotoGallery {
 
   /** 画像ロード完了時のハンドラ */
   handleImageLoad() {
-    ++this.loadedImageCount;
-    if (this.loadedImageCount >= this.imagePathList.length) {
-      this.clearTimer();
-      this.createThumbnails();
-      this.setupController();
-      this.setupMainImage();
-      requestAnimationFrame(() => {
-        delete this.mainImageBox?.dataset.fading;
-      });
-      this.scheduleNextSlide();
-    }
+    this.loadedImageCount += 1;
+    if (this.loadedImageCount < this.imagePathList.length) return;
+
+    this.clearTimer();
+    this.createThumbnails();
+    this.setupController();
+    this.setupMainImage();
+    requestAnimationFrame(() => {
+      delete this.mainImageBox?.dataset.fading;
+    });
+    this.scheduleNextSlide();
   }
 
   /** サムネイル作成 */
