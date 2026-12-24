@@ -60,7 +60,7 @@ RUN set -x \
     && sed -ri --file=/root/php_ini.sed /usr/local/etc/php/php.ini
 
 # Composer の最新公式イメージからバイナリだけをコピーする
-COPY --from=composer:2.11.3 /usr/bin/composer /usr/local/bin/composer
+COPY --from=composer:2.11.4 /usr/bin/composer /usr/local/bin/composer
 
 COPY entrypoint.sh /usr/local/bin/entrypoint.sh
 RUN set -eux \
